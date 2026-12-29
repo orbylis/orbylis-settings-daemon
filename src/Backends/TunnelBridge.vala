@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -15,10 +15,10 @@ public struct SettingsDaemon.Backends.TunnelInfo {
     public uint port;
 }
 
-[DBus (name = "com.oculusdesktop.TunnelBridge")]
+[DBus (name = "org.orbylis.TunnelBridge")]
 public class SettingsDaemon.Backends.TunnelBridge : GLib.Object {
-    public const string BUS_NAME = "com.oculusdesktop.TunnelBridge";
-    public const string OBJECT_PATH = "/com/oculusdesktop/TunnelBridge";
+    public const string BUS_NAME = "org.orbylis.TunnelBridge";
+    public const string OBJECT_PATH = "/org/orbylis/TunnelBridge";
     // `aws ssm start-session` starts the Session Manager plugin, which prints "Waiting for connections" once the port is open
     private const string READY_LINE = "Waiting for connections";
     private const uint READY_TIMEOUT_SECONDS = 45;
@@ -44,9 +44,9 @@ public class SettingsDaemon.Backends.TunnelBridge : GLib.Object {
     public TunnelBridge (DBusConnection connection, string? policy_path = null, string? aws_command = null) {
         this.connection = connection;
         policy = Utils.TunnelPolicy.Policy.load (
-            policy_path ?? Environment.get_variable ("OCULUS_TUNNEL_BRIDGE_POLICY") ?? Utils.TunnelPolicy.DEFAULT_POLICY_PATH
+            policy_path ?? Environment.get_variable ("ORBYLIS_TUNNEL_BRIDGE_POLICY") ?? Utils.TunnelPolicy.DEFAULT_POLICY_PATH
         );
-        this.aws_command = aws_command ?? Environment.get_variable ("OCULUS_TUNNEL_BRIDGE_AWS") ?? "aws";
+        this.aws_command = aws_command ?? Environment.get_variable ("ORBYLIS_TUNNEL_BRIDGE_AWS") ?? "aws";
     }
 
     public void register (bool own_name = true) throws Error {

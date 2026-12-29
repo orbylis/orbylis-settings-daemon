@@ -1,10 +1,10 @@
 
-Name:           oculus-settings-daemon
+Name:           orbylis-settings-daemon
 Version:        27.0
 Release:        %autorelease -b 35
 Summary:        Background service for system settings
 License:        GPL-3.0-or-later
-URL:            https://github.com/oculus-desktop/oculus-settings-daemon
+URL:            https://github.com/orbylis/orbylis-settings-daemon
 # This spec lives in the source repository; the archive is "git archive" of the released commit
 Source0:        %{name}-%{version}.tar.gz
 
@@ -48,7 +48,7 @@ Keeps settings that need a service in step: updates, firmware, appearance and
 the portal that hands them to apps.
 
 It originated at elementary OS (https://github.com/elementary/settings-daemon)
-and is now maintained by Oculus Desktop.
+and is now maintained by Orbylis Desktop.
 
 %prep
 %autosetup
@@ -59,7 +59,7 @@ and is now maintained by Oculus Desktop.
 
 %install
 %meson_install
-%find_lang com.oculusdesktop.settings-daemon
+%find_lang org.orbylis.settings-daemon
 
 %check
 # as the repositories' CI runs them: a virtual X display, no accessibility bus, software rendering
@@ -70,34 +70,34 @@ xvfb-run -a -s '-screen 0 1280x800x24' dbus-run-session -- meson test -C %{_vpat
     $(meson test -C %{_vpath_builddir} --list | grep -v 'daemon-settings$')
 
 %post
-%systemd_post com.oculusdesktop.settings-daemon.check-for-firmware-updates.service com.oculusdesktop.settings-daemon.check-for-firmware-updates.timer
-%systemd_user_post com.oculusdesktop.settings-daemon.service com.oculusdesktop.settings-daemon.system-update.service com.oculusdesktop.settings-daemon.system-update.timer com.oculusdesktop.settings-daemon.xdg-desktop-portal.service
+%systemd_post org.orbylis.settings-daemon.check-for-firmware-updates.service org.orbylis.settings-daemon.check-for-firmware-updates.timer
+%systemd_user_post org.orbylis.settings-daemon.service org.orbylis.settings-daemon.system-update.service org.orbylis.settings-daemon.system-update.timer org.orbylis.settings-daemon.xdg-desktop-portal.service
 
 %preun
-%systemd_preun com.oculusdesktop.settings-daemon.check-for-firmware-updates.service com.oculusdesktop.settings-daemon.check-for-firmware-updates.timer
-%systemd_user_preun com.oculusdesktop.settings-daemon.service com.oculusdesktop.settings-daemon.system-update.service com.oculusdesktop.settings-daemon.system-update.timer com.oculusdesktop.settings-daemon.xdg-desktop-portal.service
+%systemd_preun org.orbylis.settings-daemon.check-for-firmware-updates.service org.orbylis.settings-daemon.check-for-firmware-updates.timer
+%systemd_user_preun org.orbylis.settings-daemon.service org.orbylis.settings-daemon.system-update.service org.orbylis.settings-daemon.system-update.timer org.orbylis.settings-daemon.xdg-desktop-portal.service
 
 %postun
-%systemd_postun com.oculusdesktop.settings-daemon.check-for-firmware-updates.service com.oculusdesktop.settings-daemon.check-for-firmware-updates.timer
-%systemd_user_postun com.oculusdesktop.settings-daemon.service com.oculusdesktop.settings-daemon.system-update.service com.oculusdesktop.settings-daemon.system-update.timer com.oculusdesktop.settings-daemon.xdg-desktop-portal.service
+%systemd_postun org.orbylis.settings-daemon.check-for-firmware-updates.service org.orbylis.settings-daemon.check-for-firmware-updates.timer
+%systemd_user_postun org.orbylis.settings-daemon.service org.orbylis.settings-daemon.system-update.service org.orbylis.settings-daemon.system-update.timer org.orbylis.settings-daemon.xdg-desktop-portal.service
 
-%files -f com.oculusdesktop.settings-daemon.lang
+%files -f org.orbylis.settings-daemon.lang
 %license LICENSE
-%{_bindir}/com.oculusdesktop.settings-daemon
-%{_unitdir}/com.oculusdesktop.settings-daemon.check-for-firmware-updates.service
-%{_unitdir}/com.oculusdesktop.settings-daemon.check-for-firmware-updates.timer
-%{_userunitdir}/com.oculusdesktop.settings-daemon.service
-%{_userunitdir}/com.oculusdesktop.settings-daemon.system-update.service
-%{_userunitdir}/com.oculusdesktop.settings-daemon.system-update.timer
-%{_userunitdir}/com.oculusdesktop.settings-daemon.xdg-desktop-portal.service
-%{_libexecdir}/com.oculusdesktop.settings-daemon.xdg-desktop-portal
+%{_bindir}/org.orbylis.settings-daemon
+%{_unitdir}/org.orbylis.settings-daemon.check-for-firmware-updates.service
+%{_unitdir}/org.orbylis.settings-daemon.check-for-firmware-updates.timer
+%{_userunitdir}/org.orbylis.settings-daemon.service
+%{_userunitdir}/org.orbylis.settings-daemon.system-update.service
+%{_userunitdir}/org.orbylis.settings-daemon.system-update.timer
+%{_userunitdir}/org.orbylis.settings-daemon.xdg-desktop-portal.service
+%{_libexecdir}/org.orbylis.settings-daemon.xdg-desktop-portal
 %{_datadir}/accountsservice/
 %{_datadir}/dbus-1/interfaces/
-%{_datadir}/dbus-1/services/org.freedesktop.impl.portal.desktop.oculus.settings-daemon.service
-%{_datadir}/glib-2.0/schemas/com.oculusdesktop.settings-daemon.gschema.xml
-%{_metainfodir}/com.oculusdesktop.settings-daemon.metainfo.xml
-%{_datadir}/oculus/
-%{_datadir}/xdg-desktop-portal/portals/com.oculusdesktop.settings-daemon.portal
+%{_datadir}/dbus-1/services/org.freedesktop.impl.portal.desktop.orbylis.settings-daemon.service
+%{_datadir}/glib-2.0/schemas/org.orbylis.settings-daemon.gschema.xml
+%{_metainfodir}/org.orbylis.settings-daemon.metainfo.xml
+%{_datadir}/orbylis/
+%{_datadir}/xdg-desktop-portal/portals/org.orbylis.settings-daemon.portal
 
 %changelog
 %autochangelog

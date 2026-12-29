@@ -56,7 +56,7 @@ public class SettingsDaemon.Backends.AccentColorManager : Object {
     construct {
         background_settings = new Settings ("org.gnome.desktop.background");
         gnome_interface_settings = new Settings ("org.gnome.desktop.interface");
-        interface_settings = new Settings ("io.elementary.settings-daemon.interface");
+        interface_settings = new Settings ("org.orbylis.settings-daemon.interface");
 
         update_accent_color ();
         if (pantheon_accounts_service.prefers_accent_color == 0) {

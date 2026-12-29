@@ -1,13 +1,13 @@
 #!/bin/bash
 # End-to-end check of the TunnelBridge on a private D-Bus session and a headless mutter, so nothing touches the live
 # desktop. Needs a built daemon (BUILD, default /tmp/sdbuild), mutter, and two installed Flatpak apps to act as sandboxed callers:
-# APP, which the policy allows (default com.oculusdesktop.calculator), and OTHER, which it does not (default
-# com.oculusdesktop.camera); any app with python3 and PyGObject works. A fake `aws` stands in for the AWS CLI and the
+# APP, which the policy allows (default org.orbylis.calculator), and OTHER, which it does not (default
+# org.orbylis.camera); any app with python3 and PyGObject works. A fake `aws` stands in for the AWS CLI and the
 # Session Manager plugin, and a fake ~/.aws holds two profiles, so no AWS account is needed. Run it in the toolbox.
 set -u
 BUILD=${BUILD:-/tmp/sdbuild}
-APP=${APP:-com.oculusdesktop.calculator}
-OTHER=${OTHER:-com.oculusdesktop.camera}
+APP=${APP:-org.orbylis.calculator}
+OTHER=${OTHER:-org.orbylis.camera}
 SOCKET=tunnel-e2e-$$
 SRC=$(cd "$(dirname "$0")/.." && pwd)
 export BUILD APP OTHER SOCKET SRC
@@ -59,14 +59,14 @@ GLib.timeout_add_seconds(180, sys.exit)
 GLib.MainLoop().run()" &
     stub_pid=$!
 
-    PATH=$work/bin:$PATH OCULUS_TUNNEL_BRIDGE_POLICY=$work/policy.conf AWS_CONFIG_FILE=$work/aws_config \
+    PATH=$work/bin:$PATH ORBYLIS_TUNNEL_BRIDGE_POLICY=$work/policy.conf AWS_CONFIG_FILE=$work/aws_config \
         AWS_SHARED_CREDENTIALS_FILE=$work/aws_credentials XDG_DATA_HOME=$work/data \
         GSETTINGS_SCHEMA_DIR=$work/schemas GSETTINGS_BACKEND=memory \
-        $BUILD/src/com.oculusdesktop.settings-daemon >$work/daemon.log 2>&1 &
+        $BUILD/src/org.orbylis.settings-daemon >$work/daemon.log 2>&1 &
     daemon_pid=$!
     for _ in $(seq 50); do
         gdbus call --session --dest org.freedesktop.DBus --object-path /org/freedesktop/DBus \
-            --method org.freedesktop.DBus.NameHasOwner com.oculusdesktop.TunnelBridge 2>/dev/null | grep -q true && break
+            --method org.freedesktop.DBus.NameHasOwner org.orbylis.TunnelBridge 2>/dev/null | grep -q true && break
         sleep 0.2
     done
 
@@ -79,9 +79,9 @@ bus = Gio.bus_get_sync(Gio.BusType.SESSION)
 loop = GLib.MainLoop(); got = {}
 def on_closed(conn, sender, path, iface, name, params):
     got["closed"] = params.unpack(); loop.quit()
-bus.signal_subscribe(None, "com.oculusdesktop.TunnelBridge", "Closed", None, None, 0, on_closed)
+bus.signal_subscribe(None, "org.orbylis.TunnelBridge", "Closed", None, None, 0, on_closed)
 def call(method, args, reply):
-    return bus.call_sync("com.oculusdesktop.TunnelBridge", "/com/oculusdesktop/TunnelBridge", "com.oculusdesktop.TunnelBridge",
+    return bus.call_sync("org.orbylis.TunnelBridge", "/org/orbylis/TunnelBridge", "org.orbylis.TunnelBridge",
                          method, args, GLib.VariantType(reply), 0, 60000, None)
 def open_tunnel(a):
     return call("OpenSsmTunnel", GLib.Variant("(ssssu)", (a[0], a[1], a[2], a[3], int(a[4]))), "((uu))").unpack()[0]
@@ -111,19 +111,19 @@ PY
     cp "$shared/client.py" $XDG_RUNTIME_DIR/app/$OTHER/client.py
     fail=0
     check() { if eval "$2"; then echo "PASS $1"; else echo "FAIL $1"; fail=1; fi; }
-    as_app() { flatpak run --talk-name=com.oculusdesktop.TunnelBridge --command=python3 $APP "$shared/client.py" "$@" 2>&1; }
+    as_app() { flatpak run --talk-name=org.orbylis.TunnelBridge --command=python3 $APP "$shared/client.py" "$@" 2>&1; }
     alive() { [ -n "$1" ] && kill -0 "$1" 2>/dev/null; }
     wait_gone() { for _ in $(seq 40); do alive "$1" || return 0; sleep 0.25; done; return 1; }
     ID=i-0123456789abcdef0
 
-    out=$(gdbus call --session --dest com.oculusdesktop.TunnelBridge --object-path /com/oculusdesktop/TunnelBridge \
-        --method com.oculusdesktop.TunnelBridge.ListAwsProfiles 2>&1)
+    out=$(gdbus call --session --dest org.orbylis.TunnelBridge --object-path /org/orbylis/TunnelBridge \
+        --method org.orbylis.TunnelBridge.ListAwsProfiles 2>&1)
     check "host caller refused" "echo \"\$out\" | grep -qi \"Only Flatpak apps\""
 
     out=$(flatpak run --command=python3 $APP "$shared/client.py" list 2>&1)
     check "app without the grant cannot reach it" "echo \"\$out\" | grep -q ERROR"
 
-    out=$(flatpak run --talk-name=com.oculusdesktop.TunnelBridge --command=python3 $OTHER $XDG_RUNTIME_DIR/app/$OTHER/client.py list 2>&1)
+    out=$(flatpak run --talk-name=org.orbylis.TunnelBridge --command=python3 $OTHER $XDG_RUNTIME_DIR/app/$OTHER/client.py list 2>&1)
     check "an app that is not in the policy is refused" "echo \"\$out\" | grep -q \"not allowed\""
 
     out=$(as_app list)

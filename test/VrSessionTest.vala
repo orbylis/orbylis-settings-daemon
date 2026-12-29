@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -165,7 +165,7 @@ public class VrSessionTest : Object {
         server_peer.changed ("HeadsetConnected", connected);
     }
 
-    private const string HELD = "inhibit com.oculusdesktop.settings-daemon 8 1\n";
+    private const string HELD = "inhibit org.orbylis.settings-daemon 8 1\n";
 
     public void holds_while_connected () {
         session = new SettingsDaemon.Backends.VrSession ();

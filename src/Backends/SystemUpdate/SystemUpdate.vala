@@ -5,7 +5,7 @@
  * Authored by: Leonhard Kargl <leo.kargl@proton.me>
  */
 
-[DBus (name="io.elementary.settings_daemon.SystemUpdate")]
+[DBus (name="org.orbylis.settings_daemon.SystemUpdate")]
 public class SettingsDaemon.Backends.SystemUpdate : Object {
     public signal void state_changed ();
 

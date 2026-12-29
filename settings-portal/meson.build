@@ -6,7 +6,7 @@ portal_sources = files(
 )
 
 portal_executable = executable(
-    'com.oculusdesktop.settings-daemon.xdg-desktop-portal',
+    'org.orbylis.settings-daemon.xdg-desktop-portal',
     portal_sources,
     dependencies: [
         config_dep,
@@ -31,7 +31,7 @@ if systemd_systemduserunitdir != 'no'
   endif
 
   configure_file(
-      input: 'com.oculusdesktop.settings-daemon.xdg-desktop-portal.service.in',
+      input: 'org.orbylis.settings-daemon.xdg-desktop-portal.service.in',
       output: '@BASENAME@',
       configuration: portal_conf_data,
       install: true,
@@ -40,12 +40,12 @@ if systemd_systemduserunitdir != 'no'
 endif
 
 install_data(
-    'com.oculusdesktop.settings-daemon.portal',
+    'org.orbylis.settings-daemon.portal',
     install_dir: datadir / 'xdg-desktop-portal' / 'portals'
 )
 
 configure_file(
-    input: 'org.freedesktop.impl.portal.desktop.oculus.settings-daemon.service.in',
+    input: 'org.freedesktop.impl.portal.desktop.orbylis.settings-daemon.service.in',
     output: '@BASENAME@',
     configuration: portal_conf_data,
     install: true,

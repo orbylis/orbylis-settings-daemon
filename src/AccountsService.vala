@@ -18,7 +18,7 @@
 *
 */
 
-[DBus (name = "io.elementary.SettingsDaemon.AccountsService")]
+[DBus (name = "org.orbylis.SettingsDaemon.AccountsService")]
 public interface SettingsDaemon.AccountsService : Object {
     public struct Coordinates {
         public double latitude;
@@ -89,7 +89,7 @@ public interface SettingsDaemon.AccountsService : Object {
     public abstract uint night_light_temperature { get; set; }
 }
 
-[DBus (name = "io.elementary.pantheon.AccountsService")]
+[DBus (name = "org.orbylis.pantheon.AccountsService")]
 public interface Pantheon.AccountsService : Object {
     public abstract int prefers_color_scheme { get; set; }
     public abstract int prefers_accent_color { get; set; }

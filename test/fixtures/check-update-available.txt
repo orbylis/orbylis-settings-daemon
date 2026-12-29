@@ -1,4 +1,4 @@
-Update available for: docker://ghcr.io/oculus-desktop/os-image:27.0
+Update available for: docker://ghcr.io/orbylis/os-image:27.0
   Version: 45.20261203.0
   Digest: sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
 Total new layers: 140   Size: 4.5 GB

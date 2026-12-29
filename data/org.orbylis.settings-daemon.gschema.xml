@@ -12,7 +12,7 @@
     <value nick='manual' value='2'/>
   </enum>
 
-  <schema path="/io/elementary/settings-daemon/prefers-color-scheme/" id="io.elementary.settings-daemon.prefers-color-scheme">
+  <schema path="/org/orbylis/settings-daemon/prefers-color-scheme/" id="org.orbylis.settings-daemon.prefers-color-scheme">
     <key enum="ColorScheme" name="color-scheme">
       <default>'no-preference'</default>
       <summary>Color Scheme</summary>
@@ -45,7 +45,7 @@
     </key>
   </schema>
 
-  <schema path="/io/elementary/settings-daemon/housekeeping/" id="io.elementary.settings-daemon.housekeeping">
+  <schema path="/org/orbylis/settings-daemon/housekeeping/" id="org.orbylis.settings-daemon.housekeeping">
     <key type="b" name="cleanup-downloads-folder">
       <default>false</default>
       <summary>Whether the Downloads folder should be automatically cleaned up.</summary>
@@ -94,7 +94,7 @@
     <value nick='tokyo' value='2'/>
   </enum>
 
-  <schema path="/io/elementary/settings-daemon/interface/" id="io.elementary.settings-daemon.interface">
+  <schema path="/org/orbylis/settings-daemon/interface/" id="org.orbylis.settings-daemon.interface">
     <key enum="DesktopTheme" name="theme">
       <default>'watson'</default>
       <summary>Theme</summary>
@@ -118,7 +118,7 @@
     <value nick='sunday' value='7'/>
   </enum>
 
-  <schema path="/io/elementary/settings-daemon/datetime/" id="io.elementary.settings-daemon.datetime">
+  <schema path="/org/orbylis/settings-daemon/datetime/" id="org.orbylis.settings-daemon.datetime">
     <key type="b" name="show-weeks">
       <default>false</default>
       <summary>show week numbers.</summary>
@@ -131,7 +131,7 @@
      </key>
   </schema>
 
-  <schema path="/io/elementary/settings-daemon/system-update/" id="io.elementary.settings-daemon.system-update">
+  <schema path="/org/orbylis/settings-daemon/system-update/" id="org.orbylis.settings-daemon.system-update">
     <key type="b" name="automatic-updates">
       <default>true</default>
       <summary>Automatic updates</summary>
@@ -144,7 +144,7 @@
     </key>
   </schema>
 
-  <schema path="/io/elementary/settings-daemon/power/" id="io.elementary.settings-daemon.power">
+  <schema path="/org/orbylis/settings-daemon/power/" id="org.orbylis.settings-daemon.power">
     <key type="s" name="profile-plugged-in">
       <default>"balanced"</default>
       <summary>Power profile to use when plugged in</summary>
@@ -157,7 +157,7 @@
     </key>
   </schema>
 
-  <schema path="/io/elementary/settings-daemon/applications/" id="io.elementary.settings-daemon.applications">
+  <schema path="/org/orbylis/settings-daemon/applications/" id="org.orbylis.settings-daemon.applications">
     <key type="a(isa{sv}as)" name="application-shortcuts">
       <default>[]</default>
       <summary>Application shortcuts</summary>
@@ -182,7 +182,7 @@
     <value nick='unsupported' value='3'/>
   </enum>
 
-  <schema path="/io/elementary/settings-daemon/a11y/" id="io.elementary.settings-daemon.a11y">
+  <schema path="/org/orbylis/settings-daemon/a11y/" id="org.orbylis.settings-daemon.a11y">
     <key enum="ReduceMotionPreference" name="reduced-motion">
       <default>'no-preference'</default>
       <summary>Reduce motion effects</summary>
@@ -194,7 +194,7 @@
       <description>Indicates the preferred level of contrast for the user interface.</description>
     </key>
   </schema>
-  <schema path="/io/elementary/settings-daemon/graphics/" id="io.elementary.settings-daemon.graphics">
+  <schema path="/org/orbylis/settings-daemon/graphics/" id="org.orbylis.settings-daemon.graphics">
     <key type="a{s(ss)}" name="app-gpu">
       <default>@a{s(ss)} {}</default>
       <summary>Graphics card each app should use</summary>
@@ -207,7 +207,7 @@
     </key>
   </schema>
 
-  <schema path="/io/elementary/settings-daemon/gaming/" id="io.elementary.settings-daemon.gaming">
+  <schema path="/org/orbylis/settings-daemon/gaming/" id="org.orbylis.settings-daemon.gaming">
     <key type="b" name="silence-notifications">
       <default>true</default>
       <summary>Silence notifications while playing</summary>

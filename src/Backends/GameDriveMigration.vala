@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -10,7 +10,7 @@
  * Disks), the user's old overrides for it are removed.
  */
 public class SettingsDaemon.Backends.GameDriveMigration : GLib.Object {
-    private const string HELPER = "/usr/libexec/oculus-disks-helper";
+    private const string HELPER = "/usr/libexec/orbylis-disks-helper";
     private const int64 ASK_EVERY_SECONDS = 7 * 24 * 3600;
     internal static uint START_DELAY_SECONDS = 30;
     // Variables so that tests can describe a machine of their own
@@ -26,8 +26,8 @@ public class SettingsDaemon.Backends.GameDriveMigration : GLib.Object {
     public GameDriveMigration (GLib.Application application) {
         this.application = application;
 
-        if (SettingsSchemaSource.get_default ().lookup ("io.elementary.settings-daemon.gaming", true) != null) {
-            settings = new GLib.Settings ("io.elementary.settings-daemon.gaming");
+        if (SettingsSchemaSource.get_default ().lookup ("org.orbylis.settings-daemon.gaming", true) != null) {
+            settings = new GLib.Settings ("org.orbylis.settings-daemon.gaming");
         }
 
         var allow = new GLib.SimpleAction ("allow-game-drive", GLib.VariantType.STRING);

@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -20,7 +20,7 @@ public class SettingsDaemon.Backends.GpuChoiceFiles : GLib.Object {
     private uint sync_id = 0;
 
     construct {
-        settings = new GLib.Settings ("io.elementary.settings-daemon.graphics");
+        settings = new GLib.Settings ("org.orbylis.settings-daemon.graphics");
         settings.changed["app-gpu"].connect (queue_sync);
         // Settings only reports changes to keys that have been read
         settings.get_value ("app-gpu");

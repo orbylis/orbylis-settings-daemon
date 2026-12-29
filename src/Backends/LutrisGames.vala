@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -16,7 +16,7 @@ public class SettingsDaemon.Backends.LutrisGames : GLib.Object {
     private uint sync_id = 0;
 
     construct {
-        settings = new GLib.Settings ("io.elementary.settings-daemon.gaming");
+        settings = new GLib.Settings ("org.orbylis.settings-daemon.gaming");
         settings.changed["games-in-menu"].connect (queue_sync);
         queue_sync ();
     }

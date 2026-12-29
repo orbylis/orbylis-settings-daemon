@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -101,7 +101,7 @@ namespace DaemonTests {
         var dir = path_in ("schemas");
         DirUtils.create_with_parents (dir, 0755);
         string[] files = {
-            Path.build_filename (source_dir, "data", "com.oculusdesktop.settings-daemon.gschema.xml"),
+            Path.build_filename (source_dir, "data", "org.orbylis.settings-daemon.gschema.xml"),
             Path.build_filename (source_dir, "test", "daemon", "schemas", "external.gschema.xml")
         };
         foreach (unowned var file in files) {

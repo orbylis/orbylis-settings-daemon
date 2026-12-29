@@ -27,9 +27,9 @@ cd build
 ninja
 ```
 
-To install, use `ninja install`, then execute with `com.oculusdesktop.settings-daemon`
+To install, use `ninja install`, then execute with `org.orbylis.settings-daemon`
 
 ```bash
 ninja install
-com.oculusdesktop.settings-daemon
+org.orbylis.settings-daemon
 ```

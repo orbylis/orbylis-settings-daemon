@@ -7,7 +7,7 @@ WantedBy=gnome-session-initialized.target
 
 [Service]
 Type=exec
-ExecStart=@bindir@/com.oculusdesktop.settings-daemon
+ExecStart=@bindir@/org.orbylis.settings-daemon
 Restart=always
 RestartSec=2
 Slice=session.slice

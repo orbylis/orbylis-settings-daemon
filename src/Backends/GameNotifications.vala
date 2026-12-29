@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -19,12 +19,12 @@ public class SettingsDaemon.Backends.GameNotifications : GLib.Object {
     private GameMode? game_mode = null;
 
     construct {
-        if (SettingsSchemaSource.get_default ().lookup ("io.elementary.notifications", true) == null) {
+        if (SettingsSchemaSource.get_default ().lookup ("org.orbylis.notifications", true) == null) {
             return;
         }
 
-        notifications = new GLib.Settings ("io.elementary.notifications");
-        settings = new GLib.Settings ("io.elementary.settings-daemon.gaming");
+        notifications = new GLib.Settings ("org.orbylis.notifications");
+        settings = new GLib.Settings ("org.orbylis.settings-daemon.gaming");
 
         quiet.enabled = settings.get_boolean ("silence-notifications");
         quiet.do_not_disturb = notifications.get_boolean ("do-not-disturb");

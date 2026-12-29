@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.freedesktop.impl.portal.desktop.orbylis.settings-daemon
+Exec=@libexecdir@/org.orbylis.settings-daemon.xdg-desktop-portal
+SystemdService=org.orbylis.settings-daemon.xdg-desktop-portal.service

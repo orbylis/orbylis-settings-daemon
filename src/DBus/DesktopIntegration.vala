@@ -1,4 +1,4 @@
-[DBus (name="com.oculusdesktop.gala.DesktopIntegration")]
+[DBus (name="org.orbylis.gala.DesktopIntegration")]
 public interface DesktopIntegration : GLib.Object {
     public struct RunningApplication {
         string app_id;

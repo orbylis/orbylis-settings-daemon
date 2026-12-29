@@ -1,1 +1,1 @@
-No changes in: docker://ghcr.io/oculus-desktop/os-image:latest
+No changes in: docker://ghcr.io/orbylis/os-image:latest

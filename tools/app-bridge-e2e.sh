@@ -1,11 +1,11 @@
 #!/bin/bash
 # End-to-end check of the AppBridge on a private D-Bus session and a headless mutter, so nothing touches the live
 # desktop. Needs a built daemon (BUILD, default /tmp/sdbuild), mutter, and an installed Flatpak app to act as the
-# sandboxed caller (APP, default com.oculusdesktop.calculator; any app with python3 and PyGObject works).
+# sandboxed caller (APP, default org.orbylis.calculator; any app with python3 and PyGObject works).
 # A fake Flatpak installation and a stub `flatpak` stand in for the real ones. Run it in the toolbox.
 set -u
 BUILD=${BUILD:-/tmp/sdbuild}
-APP=${APP:-com.oculusdesktop.calculator}
+APP=${APP:-org.orbylis.calculator}
 SOCKET=bridge-e2e-$$
 SRC=$(cd "$(dirname "$0")/.." && pwd)
 export BUILD APP SOCKET SRC
@@ -35,13 +35,13 @@ GLib.timeout_add_seconds(120, sys.exit)
 GLib.MainLoop().run()" &
     stub_pid=$!
 
-    PATH=$work/bin:$PATH FLATPAK_SYSTEM_DIR=$work/sys XDG_DATA_HOME=$work/data OCULUS_APP_BRIDGE_POLICY=$work/policy.conf \
+    PATH=$work/bin:$PATH FLATPAK_SYSTEM_DIR=$work/sys XDG_DATA_HOME=$work/data ORBYLIS_APP_BRIDGE_POLICY=$work/policy.conf \
         GSETTINGS_SCHEMA_DIR=$work/schemas GSETTINGS_BACKEND=memory \
-        $BUILD/src/com.oculusdesktop.settings-daemon >$work/daemon.log 2>&1 &
+        $BUILD/src/org.orbylis.settings-daemon >$work/daemon.log 2>&1 &
     daemon_pid=$!
     for _ in $(seq 50); do
         gdbus call --session --dest org.freedesktop.DBus --object-path /org/freedesktop/DBus \
-            --method org.freedesktop.DBus.NameHasOwner com.oculusdesktop.AppBridge 2>/dev/null | grep -q true && break
+            --method org.freedesktop.DBus.NameHasOwner org.orbylis.AppBridge 2>/dev/null | grep -q true && break
         sleep 0.2
     done
 
@@ -53,9 +53,9 @@ bus = Gio.bus_get_sync(Gio.BusType.SESSION)
 loop = GLib.MainLoop(); got = {}
 def on_exited(conn, sender, path, iface, name, params):
     got["sig"] = params.unpack(); loop.quit()
-bus.signal_subscribe(None, "com.oculusdesktop.AppBridge", "Exited", None, None, 0, on_exited)
+bus.signal_subscribe(None, "org.orbylis.AppBridge", "Exited", None, None, 0, on_exited)
 def call(method, args, reply):
-    return bus.call_sync("com.oculusdesktop.AppBridge", "/com/oculusdesktop/AppBridge", "com.oculusdesktop.AppBridge",
+    return bus.call_sync("org.orbylis.AppBridge", "/org/orbylis/AppBridge", "org.orbylis.AppBridge",
                          method, args, GLib.VariantType(reply), 0, 5000, None)
 try:
     if sys.argv[1] == "list":
@@ -70,10 +70,10 @@ except GLib.Error as e:
 PY
     fail=0
     check() { if eval "$2"; then echo "PASS $1"; else echo "FAIL $1"; fail=1; fi; }
-    as_app() { flatpak run --talk-name=com.oculusdesktop.AppBridge --command=python3 $APP "$shared/client.py" "$@" 2>&1; }
+    as_app() { flatpak run --talk-name=org.orbylis.AppBridge --command=python3 $APP "$shared/client.py" "$@" 2>&1; }
 
-    out=$(gdbus call --session --dest com.oculusdesktop.AppBridge --object-path /com/oculusdesktop/AppBridge \
-        --method com.oculusdesktop.AppBridge.ListApps 2>&1)
+    out=$(gdbus call --session --dest org.orbylis.AppBridge --object-path /org/orbylis/AppBridge \
+        --method org.orbylis.AppBridge.ListApps 2>&1)
     check "host caller refused" "echo \"\$out\" | grep -qi \"Only Flatpak apps\""
 
     out=$(flatpak run --command=python3 $APP "$shared/client.py" list 2>&1)

@@ -1,14 +1,14 @@
 /*
- * Copyright 2025 Oculus Desktop
+ * Copyright 2025 Orbylis Desktop
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 /**
  * Reminds the user to restart when a different graphics mode (Intel only / NVIDIA only / Hybrid) has been chosen
- * but is not running yet. The state comes from /run/oculus/gpu-mode.json, written by /usr/libexec/oculus-gpu-mode.
+ * but is not running yet. The state comes from /run/orbylis/gpu-mode.json, written by /usr/libexec/orbylis-gpu-mode.
  */
 public class SettingsDaemon.Backends.GpuMode : GLib.Object {
-    internal static string STATUS_PATH = "/run/oculus/gpu-mode.json";
+    internal static string STATUS_PATH = "/run/orbylis/gpu-mode.json";
     private const string NOTIFICATION_ID = "graphics.mode-restart";
 
     private unowned GLib.Application application;

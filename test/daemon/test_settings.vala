@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -78,11 +78,11 @@ namespace DaemonTests {
         var accounts = new FakeAccountsService ();
         var iface = new GLib.Settings ("org.gnome.desktop.interface");
         var background = new GLib.Settings ("org.gnome.desktop.background");
-        var schedule = new GLib.Settings ("io.elementary.settings-daemon.prefers-color-scheme");
-        var wingpanel = new GLib.Settings ("io.elementary.desktop.wingpanel");
-        var power = new GLib.Settings ("io.elementary.panel.power");
+        var schedule = new GLib.Settings ("org.orbylis.settings-daemon.prefers-color-scheme");
+        var wingpanel = new GLib.Settings ("org.orbylis.desktop.wingpanel");
+        var power = new GLib.Settings ("org.orbylis.panel.power");
         var greeter = path_in ("greeter");
-        Backends.InterfaceSettings.OCULUS_GREETER_WALLPAPER_DIR = greeter;
+        Backends.InterfaceSettings.ORBYLIS_GREETER_WALLPAPER_DIR = greeter;
 
         var user = accounts.proxy<SettingsDaemon.AccountsService> ();
         var backend = new Backends.InterfaceSettings (user);
@@ -147,7 +147,7 @@ namespace DaemonTests {
         var accounts = new FakeAccountsService ();
         var iface = new GLib.Settings ("org.gnome.desktop.interface");
         var background = new GLib.Settings ("org.gnome.desktop.background");
-        var mine = new GLib.Settings ("io.elementary.settings-daemon.interface");
+        var mine = new GLib.Settings ("org.orbylis.settings-daemon.interface");
         iface.set_string ("gtk-theme", "io.elementary.stylesheet.blueberry");
         accounts.pantheon.prefers_accent_color = 4;
 
@@ -242,13 +242,13 @@ namespace DaemonTests {
     }
 
     private void test_theme_wallpaper () {
-        var mine = new GLib.Settings ("io.elementary.settings-daemon.interface");
+        var mine = new GLib.Settings ("org.orbylis.settings-daemon.interface");
         var background = new GLib.Settings ("org.gnome.desktop.background");
         var folder = path_in ("backgrounds");
         Backends.ThemeWallpaper.BACKGROUNDS_DIR = folder;
         foreach (unowned var name in new string[] { "watson", "tokyo" }) {
-            put (Path.build_filename (folder, "oculus-%s-day.jpg".printf (name)), name);
-            put (Path.build_filename (folder, "oculus-%s-night.jpg".printf (name)), name);
+            put (Path.build_filename (folder, "orbylis-%s-day.jpg".printf (name)), name);
+            put (Path.build_filename (folder, "orbylis-%s-night.jpg".printf (name)), name);
         }
 
         mine.set_string ("theme", "tokyo");
@@ -262,8 +262,8 @@ namespace DaemonTests {
 
         background.set_enum ("picture-options", 0);
         mine.set_string ("theme", "watson");
-        var day = File.new_for_path (Path.build_filename (folder, "oculus-watson-day.jpg")).get_uri ();
-        var night = File.new_for_path (Path.build_filename (folder, "oculus-watson-night.jpg")).get_uri ();
+        var day = File.new_for_path (Path.build_filename (folder, "orbylis-watson-day.jpg")).get_uri ();
+        var night = File.new_for_path (Path.build_filename (folder, "orbylis-watson-night.jpg")).get_uri ();
         wait_until (() => background.get_string ("picture-uri-dark") == night, "Watson's wallpaper");
         assert_cmpstr (background.get_string ("picture-uri"), CompareOperator.EQ, day);
         assert_cmpstr (background.get_string ("picture-options"), CompareOperator.EQ, "zoom");
@@ -278,7 +278,7 @@ namespace DaemonTests {
     }
 
     private void test_theme_fonts () {
-        var mine = new GLib.Settings ("io.elementary.settings-daemon.interface");
+        var mine = new GLib.Settings ("org.orbylis.settings-daemon.interface");
         var iface = new GLib.Settings ("org.gnome.desktop.interface");
         mine.set_string ("theme", "watson");
         iface.set_string ("font-name", "Mine 12");
@@ -342,7 +342,7 @@ namespace DaemonTests {
 
     private void test_dark_schedule () {
         var accounts = new FakeAccountsService ();
-        var settings = new GLib.Settings ("io.elementary.settings-daemon.prefers-color-scheme");
+        var settings = new GLib.Settings ("org.orbylis.settings-daemon.prefers-color-scheme");
         var iface = new GLib.Settings ("org.gnome.desktop.interface");
         var now = new DateTime.now_local ();
         var hour = Backends.PrefersColorSchemeSettings.date_time_double (now);
@@ -414,8 +414,8 @@ namespace DaemonTests {
         var systemd = new FakeSystemd ();
         bus.run (() => bus.connection.register_object ("/org/freedesktop/systemd1", systemd));
         bus.own ("org.freedesktop.systemd1");
-        var settings = new GLib.Settings ("io.elementary.settings-daemon.housekeeping");
-        var config = path_in ("config/user-tmpfiles.d/com.oculusdesktop.settings-daemon.downloads-folder.conf");
+        var settings = new GLib.Settings ("org.orbylis.settings-daemon.housekeeping");
+        var config = path_in ("config/user-tmpfiles.d/org.orbylis.settings-daemon.downloads-folder.conf");
 
         var backend = new Backends.Housekeeping ();
         run_for (200);

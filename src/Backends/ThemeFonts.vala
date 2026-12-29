@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -26,7 +26,7 @@ public class SettingsDaemon.Backends.ThemeFonts : Object {
     private string theme;
 
     construct {
-        interface_settings = new Settings ("io.elementary.settings-daemon.interface");
+        interface_settings = new Settings ("org.orbylis.settings-daemon.interface");
         gnome_interface_settings = new Settings ("org.gnome.desktop.interface");
         theme = interface_settings.get_string ("theme");
 

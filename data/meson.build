@@ -2,7 +2,7 @@ dbus_dep = dependency('dbus-1')
 dbus_interfaces_dir = dbus_dep.get_variable('interfaces_dir', pkgconfig_define: ['datadir', datadir])
 
 install_data(
-    'io.elementary.SettingsDaemon.AccountsService.xml',
+    'org.orbylis.SettingsDaemon.AccountsService.xml',
     install_dir: dbus_interfaces_dir
 )
 
@@ -11,12 +11,12 @@ act_interfacesdir = act_dep.get_variable('interfacesdir', pkgconfig_define: ['da
 
 meson.add_install_script(
     symlink,
-    dbus_interfaces_dir / 'io.elementary.SettingsDaemon.AccountsService.xml',
-    act_interfacesdir / 'io.elementary.SettingsDaemon.AccountsService.xml',
+    dbus_interfaces_dir / 'org.orbylis.SettingsDaemon.AccountsService.xml',
+    act_interfacesdir / 'org.orbylis.SettingsDaemon.AccountsService.xml',
 )
 
 install_data(
-    'com.oculusdesktop.settings-daemon.gschema.xml',
+    'org.orbylis.settings-daemon.gschema.xml',
     install_dir: datadir / 'glib-2.0' / 'schemas'
 )
 
@@ -83,10 +83,10 @@ endif
 
 install_data(
     'app-bridge.conf',
-    install_dir: datadir / 'oculus'
+    install_dir: datadir / 'orbylis'
 )
 
 install_data(
     'tunnel-bridge.conf',
-    install_dir: datadir / 'oculus'
+    install_dir: datadir / 'orbylis'
 )

@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -9,7 +9,7 @@
  * administrator and a restart; the launcher itself starts either way.
  */
 public class SettingsDaemon.Backends.GameProtection : GLib.Object {
-    private const string HELPER = "/usr/libexec/oculus-game-protection";
+    private const string HELPER = "/usr/libexec/orbylis-game-protection";
 
     // Set by tests, which can't join groups
     internal static bool? assume_administrator = null;
@@ -18,8 +18,8 @@ public class SettingsDaemon.Backends.GameProtection : GLib.Object {
     private bool asking = false;
 
     public GameProtection () {
-        if (SettingsSchemaSource.get_default ().lookup ("io.elementary.settings-daemon.gaming", true) != null) {
-            settings = new GLib.Settings ("io.elementary.settings-daemon.gaming");
+        if (SettingsSchemaSource.get_default ().lookup ("org.orbylis.settings-daemon.gaming", true) != null) {
+            settings = new GLib.Settings ("org.orbylis.settings-daemon.gaming");
         }
     }
 

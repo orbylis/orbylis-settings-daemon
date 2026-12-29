@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -21,7 +21,7 @@ namespace DaemonTests {
     }
 
     private void test_power_profiles () {
-        var settings = new GLib.Settings ("io.elementary.settings-daemon.power");
+        var settings = new GLib.Settings ("org.orbylis.settings-daemon.power");
         settings.set_string ("profile-plugged-in", "performance");
         settings.set_string ("profile-on-good-battery", "power-saver");
         var upower = fake_upower ();
@@ -111,7 +111,7 @@ namespace DaemonTests {
 
         backend.activity ();
         wait_until (() => session.log.length == 1, "the inhibitor");
-        assert_cmpstr (session.log[0], CompareOperator.EQ, "inhibit com.oculusdesktop.settings-daemon 8");
+        assert_cmpstr (session.log[0], CompareOperator.EQ, "inhibit org.orbylis.settings-daemon 8");
         // More input keeps the one inhibitor
         backend.activity ();
         run_for (200);
@@ -182,13 +182,13 @@ namespace DaemonTests {
         var upower = fake_upower ();
         fake_switcheroo ();
         Utils.GpuLaunch.gpu_mode_path = path_in ("gpu-mode-choice.json");
-        var settings = new GLib.Settings ("io.elementary.settings-daemon.graphics");
+        var settings = new GLib.Settings ("org.orbylis.settings-daemon.graphics");
         settings.set_value ("app-gpu", new Variant.parsed ("{'net.lutris.Lutris': ('discrete', 'integrated')}"));
         DirUtils.create_with_parents (path_in ("system-flatpak/app/net.lutris.Lutris"), 0755);
         DirUtils.create_with_parents (path_in ("data/flatpak/app/com.valvesoftware.Steam"), 0755);
-        var lutris = path_in ("home/.var/app/net.lutris.Lutris/config/oculus-gpu.env");
-        var steam = path_in ("home/.var/app/com.valvesoftware.Steam/config/oculus-gpu.env");
-        var absent = path_in ("home/.var/app/org.quadrahq.Quadra/config/oculus-gpu.env");
+        var lutris = path_in ("home/.var/app/net.lutris.Lutris/config/orbylis-gpu.env");
+        var steam = path_in ("home/.var/app/com.valvesoftware.Steam/config/orbylis-gpu.env");
+        var absent = path_in ("home/.var/app/org.quadrahq.Quadra/config/orbylis-gpu.env");
         put (absent, "left over\n");
 
         var backend = new Backends.GpuChoiceFiles ();
@@ -207,7 +207,7 @@ namespace DaemonTests {
         var launcher = new SubprocessLauncher (SubprocessFlags.STDOUT_PIPE);
         Utils.GpuLaunch.apply (launcher, "com.valvesoftware.Steam");
         try {
-            var process = launcher.spawnv ({ "sh", "-c", "echo $DRI_PRIME $OCULUS_GPU_APP" });
+            var process = launcher.spawnv ({ "sh", "-c", "echo $DRI_PRIME $ORBYLIS_GPU_APP" });
             string output;
             process.communicate_utf8 (null, null, out output, null);
             assert_cmpstr (output, CompareOperator.EQ, "1 com.valvesoftware.Steam\n");

@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -19,8 +19,8 @@ namespace DaemonTests {
     }
 
     private void test_game_notifications () {
-        var notifications = new GLib.Settings ("io.elementary.notifications");
-        var gaming = new GLib.Settings ("io.elementary.settings-daemon.gaming");
+        var notifications = new GLib.Settings ("org.orbylis.notifications");
+        var gaming = new GLib.Settings ("org.orbylis.settings-daemon.gaming");
         var game_mode = new FakeGameMode ();
         bus.run (() => bus.connection.register_object ("/com/feralinteractive/GameMode", game_mode));
 
@@ -62,8 +62,8 @@ namespace DaemonTests {
 
     private void test_steam_games () {
         var steam = path_in ("home/.var/app/com.valvesoftware.Steam/.local/share/Steam");
-        var launcher = path_in ("data/applications/com.oculusdesktop.steamgame.440.desktop");
-        var other = path_in ("data/applications/com.oculusdesktop.steamgame.570.desktop");
+        var launcher = path_in ("data/applications/org.orbylis.steamgame.440.desktop");
+        var other = path_in ("data/applications/org.orbylis.steamgame.570.desktop");
 
         var backend = new Backends.SteamGames ();
         // Steam has not run: the daemon waits for its library
@@ -81,7 +81,7 @@ namespace DaemonTests {
              "\"AppState\" { \"appid\" \"570\" \"name\" \"Dota 2\" \"StateFlags\" \"4\" }");
         wait_until (() => FileUtils.test (other, FileTest.EXISTS), "the second launcher");
 
-        var gaming = new GLib.Settings ("io.elementary.settings-daemon.gaming");
+        var gaming = new GLib.Settings ("org.orbylis.settings-daemon.gaming");
         gaming.set_boolean ("games-in-menu", false);
         wait_until (() => !FileUtils.test (launcher, FileTest.EXISTS) && !FileUtils.test (other, FileTest.EXISTS), "removal");
         gaming.reset ("games-in-menu");
@@ -123,7 +123,7 @@ namespace DaemonTests {
         run_for (3500);
         assert_true (FileUtils.test (launcher, FileTest.EXISTS));
 
-        var gaming = new GLib.Settings ("io.elementary.settings-daemon.gaming");
+        var gaming = new GLib.Settings ("org.orbylis.settings-daemon.gaming");
         gaming.set_boolean ("games-in-menu", false);
         wait_until (() => !FileUtils.test (launcher, FileTest.EXISTS) && !FileUtils.test (second, FileTest.EXISTS), "removal");
         gaming.reset ("games-in-menu");
@@ -171,7 +171,7 @@ namespace DaemonTests {
         Backends.GameDriveMigration.FLAGS_DIR = path_in ("flags");
         Backends.GameDriveMigration.BY_UUID_DIR = Path.build_filename (machine, "by-uuid");
         Backends.GameDriveMigration.folder_root = machine + "/";
-        var settings = new GLib.Settings ("io.elementary.settings-daemon.gaming");
+        var settings = new GLib.Settings ("org.orbylis.settings-daemon.gaming");
         var log = path_in ("pkexec.log");
         fake_program ("pkexec", "echo \"$@\" >> '%s'\nexit \"$(cat '%s')\"".printf (log, path_in ("pkexec.status")));
         put (path_in ("pkexec.status"), "126\n");
@@ -191,7 +191,7 @@ namespace DaemonTests {
         // A closed password prompt changes nothing
         app.activate_action ("allow-game-drive", new Variant.string ("ABCD-1234"));
         wait_until (() => slurp (log) != "", "the helper");
-        assert_cmpstr (slurp (log), CompareOperator.EQ, "/usr/libexec/oculus-disks-helper games-drive %s on\n".printf (Path.build_filename (machine, "sdb1")));
+        assert_cmpstr (slurp (log), CompareOperator.EQ, "/usr/libexec/orbylis-disks-helper games-drive %s on\n".printf (Path.build_filename (machine, "sdb1")));
         run_for (200);
         assert_true (games in slurp (overrides));
         assert_false (asked.closed);

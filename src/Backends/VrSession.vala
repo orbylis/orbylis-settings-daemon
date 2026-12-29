@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -42,7 +42,7 @@ public class SettingsDaemon.Backends.VrSession : GLib.Object {
 
         try {
             if (connected && cookie == 0) {
-                cookie = session.inhibit ("com.oculusdesktop.settings-daemon", 0, "A VR headset is connected", INHIBIT_IDLE);
+                cookie = session.inhibit ("org.orbylis.settings-daemon", 0, "A VR headset is connected", INHIBIT_IDLE);
             } else if (!connected && cookie != 0) {
                 var held = cookie;
                 cookie = 0;

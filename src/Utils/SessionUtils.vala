@@ -25,7 +25,7 @@ namespace SettingsDaemon.Utils {
         return false;
     }
 
-    /** True on image-based bootc/ostree systems such as Oculus Desktop. */
+    /** True on image-based bootc/ostree systems such as Orbylis Desktop. */
     public static bool is_bootc () {
         return FileUtils.test (ostree_booted_path ?? "/run/ostree-booted", FileTest.EXISTS);
     }

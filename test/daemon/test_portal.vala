@@ -1,11 +1,11 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 /* The settings portal is a program of its own: it is run as built and asked over the bus. */
 namespace DaemonTests {
-    private const string PORTAL_NAME = "org.freedesktop.impl.portal.desktop.oculus.settings-daemon";
+    private const string PORTAL_NAME = "org.freedesktop.impl.portal.desktop.orbylis.settings-daemon";
 
     private Subprocess start (string[] argv, out string output, out string errors, out int status) {
         output = "";
@@ -39,8 +39,8 @@ namespace DaemonTests {
         var accounts = new FakeAccountsService ();
         accounts.pantheon.prefers_color_scheme = 1;
         accounts.user.accent_color = 6;
-        var a11y = new GLib.Settings ("io.elementary.settings-daemon.a11y");
-        var datetime = new GLib.Settings ("io.elementary.settings-daemon.datetime");
+        var a11y = new GLib.Settings ("org.orbylis.settings-daemon.a11y");
+        var datetime = new GLib.Settings ("org.orbylis.settings-daemon.datetime");
         a11y.set_string ("contrast", "more");
         a11y.set_string ("reduced-motion", "reduce");
         datetime.set_boolean ("show-weeks", true);
@@ -66,16 +66,16 @@ namespace DaemonTests {
             assert_cmpstr (read (client, "org.freedesktop.appearance", "color-scheme"), CompareOperator.EQ, "uint32 1");
             assert_cmpstr (read (client, "org.freedesktop.appearance", "contrast"), CompareOperator.EQ, "uint32 1");
             assert_cmpstr (read (client, "org.freedesktop.appearance", "reduced-motion"), CompareOperator.EQ, "uint32 1");
-            assert_cmpstr (read (client, "io.elementary.settings-daemon.datetime", "show-weeks"), CompareOperator.EQ, "true");
+            assert_cmpstr (read (client, "org.orbylis.settings-daemon.datetime", "show-weeks"), CompareOperator.EQ, "true");
             assert_true (read (client, "org.freedesktop.appearance", "accent-color").has_prefix ("(0.21176"));
-            assert_cmpstr (read (client, "io.elementary.settings-daemon.interface", "theme"), CompareOperator.EQ, "'watson'");
+            assert_cmpstr (read (client, "org.orbylis.settings-daemon.interface", "theme"), CompareOperator.EQ, "'watson'");
             client.refused ("Read", new Variant ("(ss)", "org.freedesktop.appearance", "nothing"), "not found");
             client.refused ("Read", new Variant ("(ss)", "no.such.namespace", "key"), "not found");
 
             assert_cmpint (read_all (client, {}).length, CompareOperator.EQ, 4);
             assert_cmpint (read_all (client, { "" }).length, CompareOperator.EQ, 4);
             assert_cmpstr (read_all (client, { "org.freedesktop.*" })[0], CompareOperator.EQ, "org.freedesktop.appearance");
-            assert_cmpint (read_all (client, { "io.elementary.settings-daemon.datetime" }).length, CompareOperator.EQ, 1);
+            assert_cmpint (read_all (client, { "org.orbylis.settings-daemon.datetime" }).length, CompareOperator.EQ, 1);
             assert_cmpint (read_all (client, { "org.example" }).length, CompareOperator.EQ, 0);
 
             // Every accent color has its own shade
@@ -111,12 +111,12 @@ namespace DaemonTests {
             wait_until (() => "SettingChanged ('org.freedesktop.appearance', 'reduced-motion', <uint32 0>)" in client.signals, "motion");
             datetime.set_boolean ("show-weeks", false);
             GLib.Settings.sync ();
-            wait_until (() => "SettingChanged ('io.elementary.settings-daemon.datetime', 'show-weeks', <false>)" in client.signals, "weeks");
-            var mine = new GLib.Settings ("io.elementary.settings-daemon.interface");
+            wait_until (() => "SettingChanged ('org.orbylis.settings-daemon.datetime', 'show-weeks', <false>)" in client.signals, "weeks");
+            var mine = new GLib.Settings ("org.orbylis.settings-daemon.interface");
             mine.set_string ("theme", "stained-glass");
             GLib.Settings.sync ();
-            wait_until (() => "SettingChanged ('io.elementary.settings-daemon.interface', 'theme', <'stained-glass'>)" in client.signals, "theme");
-            assert_cmpstr (read (client, "io.elementary.settings-daemon.interface", "theme"), CompareOperator.EQ, "'stained-glass'");
+            wait_until (() => "SettingChanged ('org.orbylis.settings-daemon.interface', 'theme', <'stained-glass'>)" in client.signals, "theme");
+            assert_cmpstr (read (client, "org.orbylis.settings-daemon.interface", "theme"), CompareOperator.EQ, "'stained-glass'");
             mine.reset ("theme");
 
             // Another instance takes over, and this one leaves

@@ -29,13 +29,13 @@ public errordomain PortalError {
     WINDOW_DESTROYED
 }
 
-[DBus (name = "io.elementary.pantheon.AccountsService")]
+[DBus (name = "org.orbylis.pantheon.AccountsService")]
 private interface Pantheon.AccountsService : Object {
     public abstract int prefers_color_scheme { owned get; set; }
     public abstract int prefers_accent_color { owned get; set; }
 }
 
-[DBus (name = "io.elementary.SettingsDaemon.AccountsService")]
+[DBus (name = "org.orbylis.SettingsDaemon.AccountsService")]
 private interface SettingsDaemon.AccountsService : Object {
     public abstract int accent_color { get; set; }
 }
@@ -136,10 +136,10 @@ public class SettingsDaemon.Settings : GLib.Object {
     private AccountsServiceMonitor monitor;
 
     private const string[] SUPPORTED_SCHEMAS = {
-        "io.elementary.settings-daemon.a11y",
-        "io.elementary.settings-daemon.datetime",
+        "org.orbylis.settings-daemon.a11y",
+        "org.orbylis.settings-daemon.datetime",
         // Apps read the theme from here, sandboxed ones too
-        "io.elementary.settings-daemon.interface",
+        "org.orbylis.settings-daemon.interface",
         "org.freedesktop.appearance"
     };
 
@@ -164,7 +164,7 @@ public class SettingsDaemon.Settings : GLib.Object {
     }
 
     private void on_setting_changed (GLib.Settings settings, string key) {
-        if (settings.schema_id == "io.elementary.settings-daemon.a11y") {
+        if (settings.schema_id == "org.orbylis.settings-daemon.a11y") {
             switch (key) {
                 case "contrast":
                     setting_changed ("org.freedesktop.appearance", "contrast", get_contrast ());
@@ -249,7 +249,7 @@ public class SettingsDaemon.Settings : GLib.Object {
     }
 
     private Variant get_contrast () {
-        unowned var setting = settings["io.elementary.settings-daemon.a11y"];
+        unowned var setting = settings["org.orbylis.settings-daemon.a11y"];
         if (setting != null && setting.settings_schema.has_key ("contrast")) {
             var val = (Gtk.InterfaceContrast) setting.get_enum ("contrast");
             return new Variant.uint32 (val);
@@ -259,7 +259,7 @@ public class SettingsDaemon.Settings : GLib.Object {
     }
 
     private Variant get_reduced_motion () {
-        unowned var setting = settings["io.elementary.settings-daemon.a11y"];
+        unowned var setting = settings["org.orbylis.settings-daemon.a11y"];
         if (setting != null && setting.settings_schema.has_key ("reduced-motion")) {
             var val = (ReduceMotionPreference) setting.get_enum ("reduced-motion");
             return new Variant.uint32 (val);

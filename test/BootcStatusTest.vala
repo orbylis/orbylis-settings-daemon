@@ -21,7 +21,7 @@ string read_fixture (string name) {
 void test_up_to_date () {
     try {
         var status = SettingsDaemon.Utils.BootcStatus.parse (read_fixture ("status-up-to-date.json"));
-        assert_cmpstr (status.spec_image, CompareOperator.EQ, "ghcr.io/oculus-desktop/os-image:latest");
+        assert_cmpstr (status.spec_image, CompareOperator.EQ, "ghcr.io/orbylis/os-image:latest");
         assert_nonnull (status.booted);
         assert_cmpstr (status.booted.version, CompareOperator.EQ, "45.20261201.0");
         assert_cmpstr (status.booted.short_digest, CompareOperator.EQ, "aaaaaaaaaaaa");
@@ -120,19 +120,19 @@ void test_package_diff () {
 
 void test_pinned_reference () {
     var digest = "sha256:abc";
-    assert_cmpstr (SettingsDaemon.Utils.BootcStatus.pinned_reference ("ghcr.io/oculus-desktop/os-image:27.0", digest), CompareOperator.EQ, "docker://ghcr.io/oculus-desktop/os-image@sha256:abc");
-    assert_cmpstr (SettingsDaemon.Utils.BootcStatus.pinned_reference ("ghcr.io/oculus-desktop/os-image", digest), CompareOperator.EQ, "docker://ghcr.io/oculus-desktop/os-image@sha256:abc");
+    assert_cmpstr (SettingsDaemon.Utils.BootcStatus.pinned_reference ("ghcr.io/orbylis/os-image:27.0", digest), CompareOperator.EQ, "docker://ghcr.io/orbylis/os-image@sha256:abc");
+    assert_cmpstr (SettingsDaemon.Utils.BootcStatus.pinned_reference ("ghcr.io/orbylis/os-image", digest), CompareOperator.EQ, "docker://ghcr.io/orbylis/os-image@sha256:abc");
     assert_cmpstr (SettingsDaemon.Utils.BootcStatus.pinned_reference ("localhost:5000/os-image", digest), CompareOperator.EQ, "docker://localhost:5000/os-image@sha256:abc");
     assert_cmpstr (SettingsDaemon.Utils.BootcStatus.pinned_reference ("localhost:5000/os-image:27.0@sha256:old", digest), CompareOperator.EQ, "docker://localhost:5000/os-image@sha256:abc");
 }
 
 void test_rpm_ostree_diff () {
     var lines = SettingsDaemon.Utils.BootcStatus.parse_rpm_ostree_diff (
-        "ostree diff commit from: x\nUpgraded:\n  oculus-settings-daemon 27.0-1.fc45 -> 27.0-2.fc45\nAdded:\n  oculus-settings-gamepad-27.0-1.fc45.x86_64\nRemoved:\n  foo-bar-1.0-2.fc45.noarch\n"
+        "ostree diff commit from: x\nUpgraded:\n  orbylis-settings-daemon 27.0-1.fc45 -> 27.0-2.fc45\nAdded:\n  orbylis-settings-gamepad-27.0-1.fc45.x86_64\nRemoved:\n  foo-bar-1.0-2.fc45.noarch\n"
     );
     assert_cmpint (lines.length, CompareOperator.EQ, 3);
-    assert_cmpstr (lines[0], CompareOperator.EQ, "up: oculus-settings-daemon 27.0-1.fc45 -> 27.0-2.fc45");
-    assert_cmpstr (lines[1], CompareOperator.EQ, "add: oculus-settings-gamepad 27.0-1.fc45");
+    assert_cmpstr (lines[0], CompareOperator.EQ, "up: orbylis-settings-daemon 27.0-1.fc45 -> 27.0-2.fc45");
+    assert_cmpstr (lines[1], CompareOperator.EQ, "add: orbylis-settings-gamepad 27.0-1.fc45");
     assert_cmpstr (lines[2], CompareOperator.EQ, "rm: foo-bar 1.0-2.fc45");
 }
 

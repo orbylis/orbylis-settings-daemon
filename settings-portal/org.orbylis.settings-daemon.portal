@@ -1,4 +1,4 @@
 [portal]
-DBusName=org.freedesktop.impl.portal.desktop.oculus.settings-daemon
+DBusName=org.freedesktop.impl.portal.desktop.orbylis.settings-daemon
 Interfaces=org.freedesktop.impl.portal.Settings
 UseIn=pantheon

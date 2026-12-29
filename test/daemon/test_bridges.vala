@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -171,8 +171,8 @@ namespace DaemonTests {
         }
 
         var services = new FakeAppServices ();
-        bus.run (() => bus.connection.register_object ("/com/oculusdesktop/AppServices", services));
-        bus.own ("com.oculusdesktop.AppServices");
+        bus.run (() => bus.connection.register_object ("/org/orbylis/AppServices", services));
+        bus.own ("org.orbylis.AppServices");
         try {
             assert_cmpstr (client.call ("RunLaunchAction", new Variant ("(s)", "join")).print (false), CompareOperator.EQ, "(0,)");
             services.status = 3;
@@ -189,7 +189,7 @@ namespace DaemonTests {
         client.refused ("ListApps", null, "");
     }
 
-    [DBus (name = "com.oculusdesktop.AppServices")]
+    [DBus (name = "org.orbylis.AppServices")]
     public class FakeAppServices : Object {
         [DBus (visible = false)]
         internal string[] calls = {};

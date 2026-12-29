@@ -23,7 +23,7 @@ public class SettingsDaemon.Backends.PowerProfilesSync : GLib.Object {
     private PowerProfile? power_profiles_daemon = null;
 
     construct {
-        settings = new GLib.Settings ("io.elementary.settings-daemon.power");
+        settings = new GLib.Settings ("org.orbylis.settings-daemon.power");
 
         Bus.watch_name (BusType.SYSTEM, "org.freedesktop.UPower", BusNameWatcherFlags.NONE, on_upower_watch, on_upower_unwatch);
         Bus.watch_name (BusType.SYSTEM, "net.hadess.PowerProfiles", BusNameWatcherFlags.NONE, on_ppd_watch, on_ppd_unwatch);

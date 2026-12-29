@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -94,7 +94,7 @@ namespace DaemonTests {
 
         Backends.Bootc.SNAPSHOT_DIR = path_in ("run");
         Backends.Bootc.APPS_DIR = path_in ("apps");
-        Backends.Bootc.UPGRADE_HELPER = path_in ("bin/oculus-bootc-upgrade");
+        Backends.Bootc.UPGRADE_HELPER = path_in ("bin/orbylis-bootc-upgrade");
         Backends.Bootc.SNAPSHOT_TOOL = path_in ("bin/snapshot-tool");
         FileUtils.remove (Backends.Bootc.UPGRADE_HELPER);
         fake_program ("pkexec", "echo \"pkexec $@\" >> '%s'\nPRIVILEGED=1 exec \"$@\"".printf (path_in ("calls")));
@@ -152,7 +152,7 @@ namespace DaemonTests {
         } catch (Error e) {
             error (e.message);
         }
-        put (path_in ("config.json"), "{\"config\":{\"Labels\":{\"org.oculus.packages\":\"%s\"}}}".printf (label));
+        put (path_in ("config.json"), "{\"config\":{\"Labels\":{\"org.orbylis.packages\":\"%s\"}}}".printf (label));
         fake_program ("skopeo", "echo \"skopeo $@\" >> '%s'\ncat '%s'".printf (path_in ("calls"), path_in ("config.json")));
 
         var provider = new Backends.Bootc ();
@@ -164,7 +164,7 @@ namespace DaemonTests {
         var details = details_of (provider);
         string all = string.joinv ("\n", details.packages);
         assert_true ("version: 45.20261203.0" in all);
-        assert_true ("image: ghcr.io/oculus-desktop/os-image:latest" in all);
+        assert_true ("image: ghcr.io/orbylis/os-image:latest" in all);
         assert_true ("digest: " + DIGEST in all);
         assert_true ("removed: 1300000000 12" in all);
         assert_true ("blocked: org.example.Held\tneeds 27" in all);
@@ -172,7 +172,7 @@ namespace DaemonTests {
         assert_true ("up: bash 5.2-1 -> 5.3-1" in all);
         assert_true ("rm: old 1-1" in all);
         assert_cmpint64 ((int64) details.size, CompareOperator.EQ, 1300000000);
-        assert_true ("docker://ghcr.io/oculus-desktop/os-image@" + DIGEST in slurp (path_in ("calls")));
+        assert_true ("docker://ghcr.io/orbylis/os-image@" + DIGEST in slurp (path_in ("calls")));
 
         assert_true (refreshed (provider) >= before);
         // The root service's own check counts when it is newer
@@ -253,7 +253,7 @@ namespace DaemonTests {
 
     private void test_bootc_update () {
         var provider = available_provider ();
-        fake_program ("oculus-bootc-upgrade", """echo 'text before'
+        fake_program ("orbylis-bootc-upgrade", """echo 'text before'
 echo '{"type":"ProgressBytes","bytesTotal":200,"bytes":50,"description":"Fetching layers"}'
 echo '{"type":"Other"}'
 echo ''
@@ -298,7 +298,7 @@ echo '{"type":"ProgressBytes","bytesTotal":200,"bytes":200}'""");
 
     private void test_bootc_update_refused () {
         var provider = available_provider ();
-        fake_program ("oculus-bootc-upgrade", "printf 'org.example.Held\\tneeds 27\\n' > '%s'\necho 'apps would stop working'\nexit 1"
+        fake_program ("orbylis-bootc-upgrade", "printf 'org.example.Held\\tneeds 27\\n' > '%s'\necho 'apps would stop working'\nexit 1"
                       .printf (path_in ("run/upgrade-blocked")));
         DirUtils.create_with_parents (path_in ("apps/org.example.Held/current"), 0755);
         var before = details_of (provider).packages.length;
@@ -312,7 +312,7 @@ echo '{"type":"ProgressBytes","bytesTotal":200,"bytes":200}'""");
 
         // Without any output the exit status is the message
         var silent = available_provider ();
-        fake_program ("oculus-bootc-upgrade", "exit 3");
+        fake_program ("orbylis-bootc-upgrade", "exit 3");
         install (silent);
         assert_true (state_of (silent).state == ERROR);
         assert_cmpstr (state_of (silent).status, CompareOperator.NE, "");
@@ -320,7 +320,7 @@ echo '{"type":"ProgressBytes","bytesTotal":200,"bytes":200}'""");
 
     private void test_bootc_cancel () {
         var provider = available_provider ();
-        fake_program ("oculus-bootc-upgrade", "echo started\nexec sleep 30");
+        fake_program ("orbylis-bootc-upgrade", "echo started\nexec sleep 30");
         bool done = false;
         provider.update.begin ((obj, res) => done = true);
         wait_until (() => state_of (provider).status == "started", "the download");
@@ -590,7 +590,7 @@ echo '{"type":"ProgressBytes","bytesTotal":200,"bytes":200}'""");
                 error (e.message);
             }
         });
-        fake_program ("oculus-bootc-upgrade", "exit 0");
+        fake_program ("orbylis-bootc-upgrade", "exit 0");
         update.update.begin ((obj, res) => answered++);
         wait_until (() => answered == 5, "the answers");
         try {

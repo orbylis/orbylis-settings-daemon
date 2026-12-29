@@ -1,11 +1,11 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 namespace SettingsDaemon.Utils.SteamLibrary {
     public const string APP_ID = "com.valvesoftware.Steam";
-    public const string DESKTOP_PREFIX = "com.oculusdesktop.steamgame.";
+    public const string DESKTOP_PREFIX = "org.orbylis.steamgame.";
 
     private const uint64 STATE_FULLY_INSTALLED = 4;
     private const string REDISTRIBUTABLES_ID = "228980";

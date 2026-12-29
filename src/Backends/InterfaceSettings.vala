@@ -61,21 +61,21 @@ public class SettingsDaemon.Backends.InterfaceSettings : GLib.Object {
     construct {
         interface_settings = new GLib.Settings ("org.gnome.desktop.interface");
         background_settings = new GLib.Settings ("org.gnome.desktop.background");
-        settings_daemon_settings = new GLib.Settings ("io.elementary.settings-daemon.prefers-color-scheme");
+        settings_daemon_settings = new GLib.Settings ("org.orbylis.settings-daemon.prefers-color-scheme");
         touchscreen_settings = new GLib.Settings ("org.gnome.settings-daemon.peripherals.touchscreen");
 
-        var wingpanel_schema = SettingsSchemaSource.get_default ().lookup ("io.elementary.desktop.wingpanel", true);
+        var wingpanel_schema = SettingsSchemaSource.get_default ().lookup ("org.orbylis.desktop.wingpanel", true);
         if (wingpanel_schema != null && wingpanel_schema.has_key (USE_TRANSPARENCY)) {
-            wingpanel_settings = new GLib.Settings ("io.elementary.desktop.wingpanel");
+            wingpanel_settings = new GLib.Settings ("org.orbylis.desktop.wingpanel");
         }
 
-        var wingpanel_power_schema = SettingsSchemaSource.get_default ().lookup ("io.elementary.panel.power", true);
+        var wingpanel_power_schema = SettingsSchemaSource.get_default ().lookup ("org.orbylis.panel.power", true);
         if (wingpanel_power_schema != null && wingpanel_power_schema.has_key (SHOW_PERCENTAGE)) {
-            wingpanel_power_settings = new GLib.Settings ("io.elementary.panel.power");
+            wingpanel_power_settings = new GLib.Settings ("org.orbylis.panel.power");
         } else {
-            wingpanel_power_schema = SettingsSchemaSource.get_default ().lookup ("io.elementary.desktop.wingpanel.power", true);
+            wingpanel_power_schema = SettingsSchemaSource.get_default ().lookup ("org.orbylis.desktop.wingpanel.power", true);
             if (wingpanel_power_schema != null && wingpanel_power_schema.has_key (SHOW_PERCENTAGE)) {
-                wingpanel_power_settings = new GLib.Settings ("io.elementary.desktop.wingpanel.power");
+                wingpanel_power_settings = new GLib.Settings ("org.orbylis.desktop.wingpanel.power");
             }
         }
 
@@ -172,12 +172,12 @@ public class SettingsDaemon.Backends.InterfaceSettings : GLib.Object {
         }
     }
 
-    // The greeter reads each user's wallpaper from /var/lib/oculus-greeter/wallpaper/<user>
-    internal static string OCULUS_GREETER_WALLPAPER_DIR = "/var/lib/oculus-greeter/wallpaper";
+    // The greeter reads each user's wallpaper from /var/lib/orbylis-greeter/wallpaper/<user>
+    internal static string ORBYLIS_GREETER_WALLPAPER_DIR = "/var/lib/orbylis-greeter/wallpaper";
 
     private void sync_background_to_greeter () {
         var source = File.new_for_uri (background_settings.get_string (PICTURE_URI));
-        var folder = File.new_for_path (OCULUS_GREETER_WALLPAPER_DIR);
+        var folder = File.new_for_path (ORBYLIS_GREETER_WALLPAPER_DIR);
         var dest = folder.get_child (Environment.get_user_name ());
 
         if (!source.query_exists ()) {

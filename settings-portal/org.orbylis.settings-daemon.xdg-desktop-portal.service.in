@@ -1,0 +1,7 @@
+[Unit]
+Description=Portal service (Pantheon Settings Daemon)
+
+[Service]
+Type=dbus
+BusName=org.freedesktop.impl.portal.desktop.orbylis.settings-daemon
+ExecStart=@libexecdir@/org.orbylis.settings-daemon.xdg-desktop-portal

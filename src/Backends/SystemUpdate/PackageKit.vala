@@ -8,7 +8,7 @@
 public class SettingsDaemon.Backends.PackageKit : Object, SystemUpdateProvider {
     private const string NOTIFICATION_ID = "system-update";
 
-    private static Settings settings = new GLib.Settings ("io.elementary.settings-daemon.system-update");
+    private static Settings settings = new GLib.Settings ("org.orbylis.settings-daemon.system-update");
 
     private PkUtils.CurrentState current_state;
     private UpdateDetails update_details;

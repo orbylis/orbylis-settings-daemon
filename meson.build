@@ -1,4 +1,4 @@
-project('com.oculusdesktop.settings-daemon',
+project('org.orbylis.settings-daemon',
     'c', 'vala',
     version: '27.0',
     license: 'GPL3',

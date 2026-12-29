@@ -1,16 +1,16 @@
 /*
- * Copyright 2025 Oculus Desktop
+ * Copyright 2025 Orbylis Desktop
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 /**
- * Notifies once per session when the NVIDIA kernel modules need the Oculus module-signing key to be enrolled
- * for Secure Boot (MOK). The state comes from /run/oculus/mok-status.json, written by
- * /usr/libexec/oculus-nvidia-mok at every boot and when an NVIDIA GPU appears, so this covers fresh installs,
+ * Notifies once per session when the NVIDIA kernel modules need the Orbylis module-signing key to be enrolled
+ * for Secure Boot (MOK). The state comes from /run/orbylis/mok-status.json, written by
+ * /usr/libexec/orbylis-nvidia-mok at every boot and when an NVIDIA GPU appears, so this covers fresh installs,
  * upgrades from an image without NVIDIA support and a card added later.
  */
 public class SettingsDaemon.Backends.NvidiaSecureBoot : GLib.Object {
-    internal static string STATUS_PATH = "/run/oculus/mok-status.json";
+    internal static string STATUS_PATH = "/run/orbylis/mok-status.json";
     private const string NOTIFICATION_ID = "nvidia.secure-boot";
 
     private unowned GLib.Application application;

@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -108,8 +108,8 @@ namespace DaemonTests {
 
     public const string ACCOUNTS_NAME = "org.freedesktop.Accounts";
     public const string USER_PATH = "/org/freedesktop/Accounts/User1000";
-    private const string PANTHEON_IFACE = "io.elementary.pantheon.AccountsService";
-    private const string DAEMON_IFACE = "io.elementary.SettingsDaemon.AccountsService";
+    private const string PANTHEON_IFACE = "org.orbylis.pantheon.AccountsService";
+    private const string DAEMON_IFACE = "org.orbylis.SettingsDaemon.AccountsService";
 
     [DBus (name = "org.freedesktop.Accounts")]
     public class FakeAccountsManager : Object {
@@ -313,7 +313,7 @@ namespace DaemonTests {
     /** An application that can send notifications, without a window system. */
     public class TestApplication : GLib.Application {
         public TestApplication () {
-            Object (application_id: "com.oculusdesktop.SettingsDaemonTest", flags: ApplicationFlags.NON_UNIQUE);
+            Object (application_id: "org.orbylis.SettingsDaemonTest", flags: ApplicationFlags.NON_UNIQUE);
         }
 
         public static TestApplication create () {

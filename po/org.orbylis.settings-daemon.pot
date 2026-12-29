@@ -1,12 +1,12 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the com.oculusdesktop.settings-daemon package.
+# This file is distributed under the same license as the org.orbylis.settings-daemon package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: com.oculusdesktop.settings-daemon\n"
+"Project-Id-Version: org.orbylis.settings-daemon\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-08 10:25-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -37,11 +37,11 @@ msgid "Based on upstream work by elementary, Inc."
 msgstr ""
 
 #: data/settings-daemon.metainfo.xml.in:28
-msgid "Oculus Desktop Project"
+msgid "Orbylis Desktop Project"
 msgstr ""
 
 #: data/settings-daemon.metainfo.xml.in:35
-msgid "Part of Oculus Desktop 27.0."
+msgid "Part of Orbylis Desktop 27.0."
 msgstr ""
 
 #: data/settings-daemon.metainfo.xml.in:41

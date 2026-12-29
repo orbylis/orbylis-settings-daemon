@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -48,7 +48,7 @@ namespace DaemonTests {
     private void test_game_protection () {
         var login = fake_login ();
         var opened = fake_settings_handler ();
-        var settings = new GLib.Settings ("io.elementary.settings-daemon.gaming");
+        var settings = new GLib.Settings ("org.orbylis.settings-daemon.gaming");
         var state = path_in ("protection-state");
         var calls = path_in ("protection-calls");
         fake_program ("pkexec", ("echo \"$2\" >> '%s'\n"
@@ -217,10 +217,10 @@ namespace DaemonTests {
         var gala = new FakeGala ();
         bus.run (() => {
             bus.connection.register_object<ShellKeyGrabber> ("/org/gnome/Shell", shell);
-            bus.connection.register_object<DesktopIntegration> ("/com/oculusdesktop/gala/DesktopIntegration", gala);
+            bus.connection.register_object<DesktopIntegration> ("/org/orbylis/gala/DesktopIntegration", gala);
         });
         bus.own ("org.gnome.Shell");
-        bus.own ("com.oculusdesktop.gala.DesktopIntegration");
+        bus.own ("org.orbylis.gala.DesktopIntegration");
 
         var record = path_in ("launched");
         var script = fake_program ("app", "echo \"$@\" >> '%s'".printf (record));
@@ -236,7 +236,7 @@ namespace DaemonTests {
         custom.set_string ("binding", "<Super>o");
         gsd.set_strv ("custom-keybindings", { OLD });
 
-        var settings = new GLib.Settings ("io.elementary.settings-daemon.applications");
+        var settings = new GLib.Settings ("org.orbylis.settings-daemon.applications");
         var command = script + " command";
         settings.set_value ("application-shortcuts", new Variant.parsed (
             "[(0, 'test-app.desktop', @a{sv} {}, ['<Super>a', '<Super>x']), (1, 'false', @a{sv} {}, @as []), (0, 'test-app.desktop', {'action': <'new'>}, ['<Super>b']),"
@@ -338,7 +338,7 @@ namespace DaemonTests {
         put (path_in ("cmdline"), "quiet\n");
         Backends.GpuMode.STATUS_PATH = path_in ("gpu-mode.json");
         Backends.NvidiaSecureBoot.STATUS_PATH = path_in ("mok-status.json");
-        Backends.InterfaceSettings.OCULUS_GREETER_WALLPAPER_DIR = path_in ("greeter");
+        Backends.InterfaceSettings.ORBYLIS_GREETER_WALLPAPER_DIR = path_in ("greeter");
         Utils.GpuLaunch.gpu_mode_path = path_in ("gpu-mode.json");
         accounts.pantheon.prefers_accent_color = 2;
 
@@ -355,10 +355,10 @@ namespace DaemonTests {
 
         // The bridges and the update service are on the bus
         var client = new Client (app.get_dbus_connection ().unique_name, app.get_dbus_object_path (),
-                                 "io.elementary.settings_daemon.SystemUpdate");
+                                 "org.orbylis.settings_daemon.SystemUpdate");
         client.refused ("GetCurrentState", null, "No system update provider");
         var bus_client = new Client ("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus");
-        string[] names = { "com.oculusdesktop.AppBridge", "com.oculusdesktop.TunnelBridge" };
+        string[] names = { "org.orbylis.AppBridge", "org.orbylis.TunnelBridge" };
         foreach (unowned var name in names) {
             wait_until (() => {
                 try {

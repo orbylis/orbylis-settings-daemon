@@ -1,16 +1,16 @@
 <node>
-  <interface name="io.elementary.SettingsDaemon.AccountsService">
+  <interface name="org.orbylis.SettingsDaemon.AccountsService">
 
     <annotation name="org.freedesktop.Accounts.VendorExtension" value="true"/>
 
     <annotation name="org.freedesktop.Accounts.Authentication.ChangeOwn"
-                value="io.elementary.pantheon.AccountsService.ModifyOwn"/>
+                value="org.orbylis.pantheon.AccountsService.ModifyOwn"/>
 
     <annotation name="org.freedesktop.Accounts.Authentication.ReadAny"
-                value="io.elementary.pantheon.AccountsService.ReadAny"/>
+                value="org.orbylis.pantheon.AccountsService.ReadAny"/>
 
     <annotation name="org.freedesktop.Accounts.Authentication.ChangeAny"
-                value="io.elementary.pantheon.AccountsService.ModifyAny"/>
+                value="org.orbylis.pantheon.AccountsService.ModifyAny"/>
 
     <property name="KeyboardLayouts" type="a(ss)" access="readwrite">
       <annotation name="org.freedesktop.Accounts.DefaultValue" value="[]"/>

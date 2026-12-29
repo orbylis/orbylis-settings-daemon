@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -14,10 +14,10 @@ public struct SettingsDaemon.Backends.SteamAccount {
     public string persona;
 }
 
-[DBus (name = "com.oculusdesktop.AppBridge")]
+[DBus (name = "org.orbylis.AppBridge")]
 public class SettingsDaemon.Backends.AppBridge : GLib.Object {
-    public const string BUS_NAME = "com.oculusdesktop.AppBridge";
-    public const string OBJECT_PATH = "/com/oculusdesktop/AppBridge";
+    public const string BUS_NAME = "org.orbylis.AppBridge";
+    public const string OBJECT_PATH = "/org/orbylis/AppBridge";
 
     private DBusConnection connection;
     private Utils.AppBridgePolicy.Policy policy;
@@ -31,7 +31,7 @@ public class SettingsDaemon.Backends.AppBridge : GLib.Object {
     public AppBridge (DBusConnection connection, string? policy_path = null) {
         this.connection = connection;
         policy = Utils.AppBridgePolicy.Policy.load (
-            policy_path ?? Environment.get_variable ("OCULUS_APP_BRIDGE_POLICY") ?? Utils.AppBridgePolicy.DEFAULT_POLICY_PATH
+            policy_path ?? Environment.get_variable ("ORBYLIS_APP_BRIDGE_POLICY") ?? Utils.AppBridgePolicy.DEFAULT_POLICY_PATH
         );
     }
 
@@ -244,7 +244,7 @@ public class SettingsDaemon.Backends.AppBridge : GLib.Object {
         }
 
         var reply = yield connection_system ().call (
-            "com.oculusdesktop.AppServices", "/com/oculusdesktop/AppServices", "com.oculusdesktop.AppServices",
+            "org.orbylis.AppServices", "/org/orbylis/AppServices", "org.orbylis.AppServices",
             "RunLaunchAction", new Variant ("(ss)", app_id, action), new VariantType ("(is)"), DBusCallFlags.NONE, 60000
         );
         int status;

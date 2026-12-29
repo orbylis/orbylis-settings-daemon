@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -8,7 +8,7 @@
  * remembered or put back. Starting a session is not choosing, so a picture picked afterwards stays.
  */
 public class SettingsDaemon.Backends.ThemeWallpaper : Object {
-    // Where oculus-wallpapers installs them
+    // Where orbylis-wallpapers installs them
     internal static string BACKGROUNDS_DIR = "/usr/share/backgrounds";
 
     private Settings interface_settings;
@@ -16,7 +16,7 @@ public class SettingsDaemon.Backends.ThemeWallpaper : Object {
     private string theme;
 
     construct {
-        interface_settings = new Settings ("io.elementary.settings-daemon.interface");
+        interface_settings = new Settings ("org.orbylis.settings-daemon.interface");
         background_settings = new Settings ("org.gnome.desktop.background");
         theme = interface_settings.get_string ("theme");
 
@@ -46,6 +46,6 @@ public class SettingsDaemon.Backends.ThemeWallpaper : Object {
     }
 
     private string picture (string time) {
-        return Path.build_filename (BACKGROUNDS_DIR, "oculus-%s-%s.jpg".printf (theme, time));
+        return Path.build_filename (BACKGROUNDS_DIR, "orbylis-%s-%s.jpg".printf (theme, time));
     }
 }

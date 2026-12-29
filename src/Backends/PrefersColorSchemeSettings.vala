@@ -41,7 +41,7 @@ public class SettingsDaemon.Backends.PrefersColorSchemeSettings : Object {
     }
 
     construct {
-        color_settings = new Settings ("io.elementary.settings-daemon.prefers-color-scheme");
+        color_settings = new Settings ("org.orbylis.settings-daemon.prefers-color-scheme");
 
         var schedule = color_settings.get_string (DARK_SCHEDULE);
         if (schedule == "sunset-to-sunrise") {

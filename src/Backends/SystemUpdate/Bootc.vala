@@ -1,26 +1,26 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
- * System update provider for bootc (image-based) systems such as Oculus Desktop.
+ * System update provider for bootc (image-based) systems such as Orbylis Desktop.
  * `bootc upgrade` stages the new deployment; it takes effect on the next reboot.
- * This provider intentionally sends no notifications: oculus-update-notifier (os-image)
+ * This provider intentionally sends no notifications: orbylis-update-notifier (os-image)
  * is the single place that tells the user a restart is pending.
  */
 
 public class SettingsDaemon.Backends.Bootc : Object, SystemUpdateProvider {
     // The paths are variables so that tests can put fake programs and snapshots in their place
     internal static string BOOTC = "/usr/bin/bootc";
-    internal static string UPGRADE_HELPER = "/usr/libexec/oculus-bootc-upgrade";
+    internal static string UPGRADE_HELPER = "/usr/libexec/orbylis-bootc-upgrade";
     // Gzip + base64 "name evr" lines, written into the image by os-image/Containerfile.
-    private const string PACKAGES_LABEL = "org.oculus.packages";
-    // Root-published snapshots (os-image oculus-bootc-status-snapshot): bootc itself needs root.
-    internal static string SNAPSHOT_DIR = "/run/oculus";
-    internal static string SNAPSHOT_TOOL = "/usr/libexec/oculus-bootc-status-snapshot";
+    private const string PACKAGES_LABEL = "org.orbylis.packages";
+    // Root-published snapshots (os-image orbylis-bootc-status-snapshot): bootc itself needs root.
+    internal static string SNAPSHOT_DIR = "/run/orbylis";
+    internal static string SNAPSHOT_TOOL = "/usr/libexec/orbylis-bootc-status-snapshot";
 
     // Apps with services are always installed for everyone
     internal static string APPS_DIR = "/var/lib/flatpak/app";
 
-    private static Settings settings = new GLib.Settings ("io.elementary.settings-daemon.system-update");
+    private static Settings settings = new GLib.Settings ("org.orbylis.settings-daemon.system-update");
 
     private PkUtils.CurrentState current_state;
     private UpdateDetails update_details;
@@ -62,7 +62,7 @@ public class SettingsDaemon.Backends.Bootc : Object, SystemUpdateProvider {
 
             if (check.result == UPDATE_AVAILABLE) {
                 var label = check.version != "" ? check.version : check.digest;
-                string[] facts = { "version: %s".printf (label != "" ? label : _("Oculus Desktop")) };
+                string[] facts = { "version: %s".printf (label != "" ? label : _("Orbylis Desktop")) };
                 if (status.spec_image != "") {
                     facts += "image: %s".printf (status.spec_image);
                 }
@@ -288,7 +288,7 @@ public class SettingsDaemon.Backends.Bootc : Object, SystemUpdateProvider {
             return deployment.version;
         }
 
-        return deployment.short_digest != "" ? deployment.short_digest : _("Oculus Desktop");
+        return deployment.short_digest != "" ? deployment.short_digest : _("Orbylis Desktop");
     }
 
     private string[] read_blocked () {

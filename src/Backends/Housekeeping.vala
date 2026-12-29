@@ -30,7 +30,7 @@ public class SettingsDaemon.Backends.Housekeeping : Object {
     private SystemdManager? systemd;
 
     construct {
-        housekeeping_settings = new Settings ("io.elementary.settings-daemon.housekeeping");
+        housekeeping_settings = new Settings ("org.orbylis.settings-daemon.housekeeping");
         housekeeping_settings.changed.connect (() => {
             enable_systemd_tmpfiles.begin ();
             write_systemd_tmpfiles_config ();
@@ -85,7 +85,7 @@ public class SettingsDaemon.Backends.Housekeeping : Object {
         var config_path = Path.build_filename (
             Environment.get_user_config_dir (),
             "user-tmpfiles.d",
-            "com.oculusdesktop.settings-daemon.downloads-folder.conf"
+            "org.orbylis.settings-daemon.downloads-folder.conf"
         );
 
         var cleanup_config = new CleanupConfig (housekeeping_settings);

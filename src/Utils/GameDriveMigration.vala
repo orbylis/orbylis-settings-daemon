@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -10,8 +10,8 @@
  * folder, and only a partition that is not the system's. No D-Bus in here, so the rules can be tested.
  */
 namespace SettingsDaemon.Utils.GameDriveMigration {
-    public const string LAUNCHERS_PATH = "/usr/share/oculus/game-launchers.conf";
-    public const string FLAGS_DIR = "/etc/oculus/game-drives.d";
+    public const string LAUNCHERS_PATH = "/usr/share/orbylis/game-launchers.conf";
+    public const string FLAGS_DIR = "/etc/orbylis/game-drives.d";
     public const string[] FOLDER_ROOTS = { "/var/mnt/", "/run/media/", "/media/" };
 
     /** A partition that launchers had a folder on, and the overrides to clean up once it is flagged */

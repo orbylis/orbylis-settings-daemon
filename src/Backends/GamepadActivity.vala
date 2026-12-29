@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -76,7 +76,7 @@ public class SettingsDaemon.Backends.GamepadActivity : GLib.Object {
             if (session == null) {
                 session = yield GLib.Bus.get_proxy<SessionManager> (SESSION, "org.gnome.SessionManager", "/org/gnome/SessionManager");
             }
-            cookie = session.inhibit ("com.oculusdesktop.settings-daemon", 0, "Playing with a game controller", INHIBIT_IDLE);
+            cookie = session.inhibit ("org.orbylis.settings-daemon", 0, "Playing with a game controller", INHIBIT_IDLE);
             // The input may have stopped while the call was in flight.
             if (release_id == 0) {
                 release ();

@@ -51,7 +51,7 @@ public class SettingsDaemon.Utils.BootcStatus : Object {
     public BootcDeployment? rollback { get; private set; default = null; }
 
     /**
-     * Facts for the apps holding an update back, from the lines of os-image's oculus-upgrade-check
+     * Facts for the apps holding an update back, from the lines of os-image's orbylis-upgrade-check
      * ("<app-id>\t<what is missing>"). An app uninstalled since (no deployment in `apps`, Flatpak's app folder) is
      * left out: the list is only written again at the next check.
      */

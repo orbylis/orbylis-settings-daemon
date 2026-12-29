@@ -29,7 +29,7 @@ public class SettingsDaemon.Backends.ApplicationShortcuts : Object {
     private GLib.HashTable<uint, ActionInfo?> saved_action_ids;
 
     construct {
-        application_settings = new GLib.Settings ("io.elementary.settings-daemon.applications");
+        application_settings = new GLib.Settings ("org.orbylis.settings-daemon.applications");
         saved_action_ids = new GLib.HashTable<uint, ActionInfo?> (null, null);
 
         migrate_gsd_shortcuts.begin ();
@@ -68,7 +68,7 @@ public class SettingsDaemon.Backends.ApplicationShortcuts : Object {
 
         Bus.get_proxy.begin<DesktopIntegration> (
             BusType.SESSION,
-            "com.oculusdesktop.gala.DesktopIntegration", "/com/oculusdesktop/gala/DesktopIntegration",
+            "org.orbylis.gala.DesktopIntegration", "/org/orbylis/gala/DesktopIntegration",
             NONE, null,
             (obj, res) => {
                 try {

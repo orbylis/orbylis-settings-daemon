@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -8,7 +8,7 @@
  * See docs/adr/0016-sandbox-bridges.md.
  */
 namespace SettingsDaemon.Utils.AppBridgePolicy {
-    public const string DEFAULT_POLICY_PATH = "/usr/share/oculus/app-bridge.conf";
+    public const string DEFAULT_POLICY_PATH = "/usr/share/orbylis/app-bridge.conf";
     public const int MAX_ARGS = 256;
     public const int MAX_ARG_BYTES = 65536;
     public const int MAX_RUNNING_PER_APP = 16;

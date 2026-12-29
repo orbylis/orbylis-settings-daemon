@@ -1,17 +1,17 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 /**
  * The graphics card for an app the settings daemon starts itself. The Dock and the Applications menu do the same for
- * what they start; see the app-gpu key of io.elementary.settings-daemon.graphics.
+ * what they start; see the app-gpu key of org.orbylis.settings-daemon.graphics.
  */
 namespace SettingsDaemon.Utils.GpuLaunch {
     /** Tells Steam's and Lutris's startup scripts that the GPU variables they got were chosen for them. */
-    public const string CHOSEN_FOR_VARIABLE = "OCULUS_GPU_APP";
+    public const string CHOSEN_FOR_VARIABLE = "ORBYLIS_GPU_APP";
     /** The file in the app's configuration folder those scripts read when nothing was chosen for them. */
-    public const string CHOICE_FILE = "oculus-gpu.env";
+    public const string CHOICE_FILE = "orbylis-gpu.env";
 
     // Set by tests to point elsewhere
     internal static string? gpu_mode_path = null;
@@ -91,11 +91,11 @@ namespace SettingsDaemon.Utils.GpuLaunch {
         }
     }
 
-    /** False when NVIDIA draws everything or no monitor is on the integrated GPU, see /usr/libexec/oculus-gpu-mode. */
+    /** False when NVIDIA draws everything or no monitor is on the integrated GPU, see /usr/libexec/orbylis-gpu-mode. */
     private bool gpu_choice_allowed () {
         try {
             string contents;
-            FileUtils.get_contents (gpu_mode_path ?? "/run/oculus/gpu-mode.json", out contents);
+            FileUtils.get_contents (gpu_mode_path ?? "/run/orbylis/gpu-mode.json", out contents);
             return !contents.contains ("\"gpu_choice\":false");
         } catch (FileError e) {
             return true;
@@ -116,8 +116,8 @@ namespace SettingsDaemon.Utils.GpuLaunch {
     public bool discrete_now (string app_id) {
         Variant? app_gpu = null;
         var source = SettingsSchemaSource.get_default ();
-        if (source != null && source.lookup ("io.elementary.settings-daemon.graphics", true) != null) {
-            app_gpu = new GLib.Settings ("io.elementary.settings-daemon.graphics").get_value ("app-gpu");
+        if (source != null && source.lookup ("org.orbylis.settings-daemon.graphics", true) != null) {
+            app_gpu = new GLib.Settings ("org.orbylis.settings-daemon.graphics").get_value ("app-gpu");
         }
 
         var battery = system_property ("org.freedesktop.UPower", "/org/freedesktop/UPower", "OnBattery");

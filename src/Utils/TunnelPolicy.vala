@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Oculus Desktop Project
+ * Copyright 2026 Orbylis Desktop Project
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -9,7 +9,7 @@
  * argument vector (no shell). See docs/adr/0017-tunnel-bridge.md.
  */
 namespace SettingsDaemon.Utils.TunnelPolicy {
-    public const string DEFAULT_POLICY_PATH = "/usr/share/oculus/tunnel-bridge.conf";
+    public const string DEFAULT_POLICY_PATH = "/usr/share/orbylis/tunnel-bridge.conf";
     public const int MAX_TUNNELS_PER_APP = 8;
     public const string SSM_DOCUMENT = "AWS-StartPortForwardingSessionToRemoteHost";
     private const int64 MAX_CONFIG_BYTES = 1048576;
