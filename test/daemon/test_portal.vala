@@ -72,8 +72,13 @@ namespace DaemonTests {
             client.refused ("Read", new Variant ("(ss)", "org.freedesktop.appearance", "nothing"), "not found");
             client.refused ("Read", new Variant ("(ss)", "no.such.namespace", "key"), "not found");
 
-            assert_cmpint (read_all (client, {}).length, CompareOperator.EQ, 4);
-            assert_cmpint (read_all (client, { "" }).length, CompareOperator.EQ, 4);
+            // elementary's names answer too, for apps made for it
+            assert_cmpstr (read (client, "io.elementary.settings-daemon.interface", "theme"), CompareOperator.EQ, "'watson'"); // orbylis-keep
+            assert_cmpstr (read (client, "io.elementary.settings-daemon.datetime", "show-weeks"), CompareOperator.EQ, "true"); // orbylis-keep
+            assert_cmpint (read_all (client, { "io.elementary.settings-daemon.*" }).length, CompareOperator.EQ, 3); // orbylis-keep
+
+            assert_cmpint (read_all (client, {}).length, CompareOperator.EQ, 7);
+            assert_cmpint (read_all (client, { "" }).length, CompareOperator.EQ, 7);
             assert_cmpstr (read_all (client, { "org.freedesktop.*" })[0], CompareOperator.EQ, "org.freedesktop.appearance");
             assert_cmpint (read_all (client, { "org.orbylis.settings-daemon.datetime" }).length, CompareOperator.EQ, 1);
             assert_cmpint (read_all (client, { "org.example" }).length, CompareOperator.EQ, 0);
@@ -115,6 +120,7 @@ namespace DaemonTests {
             var mine = new GLib.Settings ("org.orbylis.settings-daemon.interface");
             mine.set_string ("theme", "stained-glass");
             GLib.Settings.sync ();
+            wait_until (() => "SettingChanged ('io.elementary.settings-daemon.interface', 'theme', <'stained-glass'>)" in client.signals, "old name"); // orbylis-keep
             wait_until (() => "SettingChanged ('org.orbylis.settings-daemon.interface', 'theme', <'stained-glass'>)" in client.signals, "theme");
             assert_cmpstr (read (client, "org.orbylis.settings-daemon.interface", "theme"), CompareOperator.EQ, "'stained-glass'");
             mine.reset ("theme");

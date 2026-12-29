@@ -132,6 +132,14 @@ public class SettingsDaemon.Settings : GLib.Object {
 
     public signal void setting_changed (string namespace, string key, GLib.Variant value);
 
+    // Apps made for elementary ask under elementary's names, so the same settings are answered under those too
+    private const string OUR_PREFIX = "org.orbylis.settings-daemon.";
+    private const string ELEMENTARY_PREFIX = "io.elementary.settings-daemon."; // orbylis-keep
+
+    private static string elementary_name (string schema) {
+        return ELEMENTARY_PREFIX + schema.substring (OUR_PREFIX.length);
+    }
+
     private HashTable<unowned string, GLib.Settings> settings;
     private AccountsServiceMonitor monitor;
 
@@ -176,6 +184,9 @@ public class SettingsDaemon.Settings : GLib.Object {
         }
 
         setting_changed (settings.schema_id, key, settings.get_value (key));
+        if (settings.schema_id.has_prefix (OUR_PREFIX)) {
+            setting_changed (elementary_name (settings.schema_id), key, settings.get_value (key));
+        }
     }
 
     private bool namespace_matches (string namespace, string[] patterns) {
@@ -272,7 +283,14 @@ public class SettingsDaemon.Settings : GLib.Object {
         var ret = new GLib.HashTable<string, GLib.HashTable<string, GLib.Variant>> (str_hash, str_equal);
 
         settings.foreach ((schema, setting) => {
+            var names = new string[] {};
             if (namespace_matches (schema, namespaces)) {
+                names += schema;
+            }
+            if (schema.has_prefix (OUR_PREFIX) && namespace_matches (elementary_name (schema), namespaces)) {
+                names += elementary_name (schema);
+            }
+            if (names.length > 0) {
                 var dict = new GLib.HashTable<string, GLib.Variant> (str_hash, str_equal);
 
                 var keys = setting.settings_schema.list_keys ();
@@ -280,7 +298,9 @@ public class SettingsDaemon.Settings : GLib.Object {
                     dict.insert (key, setting.get_value (key));
                 }
 
-                ret.insert (schema, dict);
+                foreach (unowned var name in names) {
+                    ret.insert (name, dict);
+                }
             }
         });
 
@@ -310,7 +330,10 @@ public class SettingsDaemon.Settings : GLib.Object {
             }
         }
 
-        unowned GLib.Settings? setting = settings[namespace];
+        var schema = namespace.has_prefix (ELEMENTARY_PREFIX)
+            ? OUR_PREFIX + namespace.substring (ELEMENTARY_PREFIX.length)
+            : namespace;
+        unowned GLib.Settings? setting = settings[schema];
         if (setting != null && setting.settings_schema.has_key (key)) {
             return setting.get_value (key);
         }
