@@ -119,6 +119,11 @@ public class SettingsDaemon.Backends.TunnelBridge : GLib.Object {
             throw new DBusError.LIMITS_EXCEEDED ("Too many tunnels are open");
         }
 
+        var missing = Utils.TunnelPolicy.check_aws_command (aws_command);
+        if (missing != null) {
+            throw new DBusError.FAILED (missing);
+        }
+
         uint local_port;
         Subprocess process;
         try {

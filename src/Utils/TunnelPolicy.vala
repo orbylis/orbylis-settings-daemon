@@ -189,6 +189,18 @@ namespace SettingsDaemon.Utils.TunnelPolicy {
     }
 
     /**
+     * The problem to report when there is no AWS CLI to run, or null. It is not part of the image: mise installs it the
+     * first time `aws` is typed in a terminal, and its shim is then on this service's PATH.
+     */
+    public string? check_aws_command (string aws) {
+        if (Environment.find_program_in_path (aws) != null) {
+            return null;
+        }
+
+        return "The AWS CLI is not installed. Run `aws --version` in Terminal to install it.";
+    }
+
+    /**
      * The command that opens the tunnel: `aws ssm start-session` with the port-forwarding document, started under `setsid`
      * so it leads a process group of its own, and the whole group (the AWS CLI and the Session Manager plugin it starts) can be
      * ended together. The values were checked by check_ssm_request, so the JSON needs no escaping.

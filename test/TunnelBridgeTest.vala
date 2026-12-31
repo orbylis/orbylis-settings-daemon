@@ -134,6 +134,11 @@ private void test_command () {
     assert_false ("--region" in plain);
 }
 
+private void test_aws_command () {
+    assert_null (TunnelPolicy.check_aws_command ("sh"));
+    assert_true ("not installed" in TunnelPolicy.check_aws_command ("no-such-aws-cli"));
+}
+
 private void test_free_port () {
     try {
         var port = TunnelPolicy.free_loopback_port ();
@@ -174,6 +179,7 @@ public int main (string[] args) {
     Test.add_func ("/tunnel-bridge/validation", test_validation);
     Test.add_func ("/tunnel-bridge/profiles", test_profiles);
     Test.add_func ("/tunnel-bridge/command", test_command);
+    Test.add_func ("/tunnel-bridge/aws-command", test_aws_command);
     Test.add_func ("/tunnel-bridge/free-port", test_free_port);
     Test.add_func ("/tunnel-bridge/summarize", test_summarize);
     return Test.run ();
